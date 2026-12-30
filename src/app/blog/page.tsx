@@ -1,55 +1,110 @@
 import Link from "next/link";
-import { ArrowRight, BookOpen, Layers } from "lucide-react";
-import { STATIC_POSTS } from "@/lib/static-blogs";
+import { ArrowRight, Clock } from "lucide-react";
+import { STATIC_POSTS, Post } from "@/lib/static-blogs";
 
 export default async function BlogIndexPage() {
-  const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
-  
-  let posts = [];
-   try {
-      const res = await fetch(`${API_URL}/blogs`, { cache: "no-store", next: { tags: ['blogs']} });
+  let posts: Post[] = STATIC_POSTS;
+
+  const configuredApi = process.env.NEXT_PUBLIC_API_URL;
+  if (configuredApi) {
+    try {
+      const res = await fetch(`${configuredApi}/blogs`, {
+        next: { revalidate: 300 },
+        signal: AbortSignal.timeout(1500),
+      });
       if (res.ok) {
-          const fetchedPosts = await res.json();
+        const fetchedPosts = await res.json();
+        if (Array.isArray(fetchedPosts) && fetchedPosts.length > 0) {
           posts = [...STATIC_POSTS, ...fetchedPosts];
-      } else {
-          posts = STATIC_POSTS;
+        }
       }
-   } catch (e) {
-      posts = STATIC_POSTS;
-   }
+    } catch {
+      // Fallback cleanly to static posts
+    }
+  }
 
   return (
-    <div className="w-full max-w-7xl mx-auto flex flex-col font-sans px-6 pt-32 pb-24 text-neutral-200">
-      <div className="text-center max-w-3xl mx-auto mb-24 animate-in fade-in slide-in-from-bottom-4 duration-700">
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#D4AF37]/10 border border-[#D4AF37]/20 text-[#D4AF37] text-[10px] font-bold tracking-widest uppercase mb-8">
-          <BookOpen className="h-3 w-3" /> Live Event Stream
-        </div>
-        <h1 className="text-5xl md:text-7xl font-heading font-medium tracking-tighter mb-8 text-[#F8F5F2] leading-[1.05]">
-          Architecture <br />
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#D4AF37] via-[#E2C37A] to-[#F5F5F0]">Insights.</span>
-        </h1>
-        <p className="text-xl text-neutral-400 font-light leading-relaxed">
-          Deep dives into how the world's leading property developers deploy bespoke Python LLM architectures to eliminate human error entirely.
-        </p>
-      </div>
+    <div className="w-full bg-black text-white">
+      {/* ═══ COMPACT FULL-BLEED UPDATES HERO ═══ */}
+      <section className="relative min-h-[52vh] w-full flex items-end overflow-hidden bg-black">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/images/ai-ml-skyline.jpg"
+          alt="PropFlowy Dubai field insights header"
+          className="absolute inset-0 w-full h-full object-cover object-center opacity-75"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-t from-black via-black/45 to-black/30"
+        />
 
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto w-full">
-        {posts.map((post: any) => (
-          <Link key={post.slug} href={`/blog/${post.slug}`} className="group relative overflow-hidden bg-[#0A0A0A] border border-white/[0.04] p-10 rounded-3xl transition-all duration-700 hover:border-[#D4AF37]/30 hover:shadow-[0_0_60px_rgba(212,175,55,0.06)] hover:-translate-y-1 block h-full flex-col justify-between">
-            <div>
-               <div className="flex items-center justify-between mb-6">
-                <div className="text-[10px] font-bold tracking-widest uppercase text-[#D4AF37]">{new Date(post.published_at).toLocaleDateString()}</div>
-                {post.id > 100 && <div className="text-[8px] font-bold tracking-widest uppercase text-neutral-600 bg-white/5 px-2 py-0.5 rounded border border-white/5 flex items-center gap-1"><Layers className="h-2 w-2" /> Featured Archive</div>}
-               </div>
-               <h3 className="text-2xl font-heading font-medium text-white mb-6 group-hover:text-[#F8F5F2] transition-colors line-clamp-2">{post.title}</h3>
-               <p className="text-neutral-400 text-sm leading-relaxed mb-10 line-clamp-3">{post.excerpt || post.content.substring(0, 150) + "..."}</p>
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-10 pb-20 pt-36">
+          <div className="max-w-3xl space-y-4">
+            <p className="font-mono text-[11px] sm:text-xs uppercase tracking-[0.22em] text-white/75">
+              Field Playbooks &middot; Real Estate AI Automation
+            </p>
+            <h1 className="font-heading text-4xl sm:text-6xl font-bold uppercase tracking-tight leading-[0.95] text-white">
+              Real Estate Automation Insights
+            </h1>
+            <p className="text-sm sm:text-base text-white/80 leading-relaxed max-w-xl">
+              Practical guides on eliminating slow inquiry replies, cutting administrative payroll, and scaling property viewings.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ═══ SPACEX-STYLE OPEN EDITORIAL UPDATES FEED ═══ */}
+      <section className="max-w-7xl mx-auto px-6 md:px-10 py-20 md:py-24 divide-y divide-white/15">
+        {posts.map((post) => (
+          <article
+            key={post.slug}
+            className="py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
+          >
+            <div className="lg:col-span-5 aspect-video overflow-hidden bg-white/[0.03]">
+              {post.cover_image && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={post.cover_image}
+                  alt={post.title}
+                  className="w-full h-full object-cover grayscale contrast-125 hover:scale-105 transition-transform duration-500"
+                />
+              )}
             </div>
-            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#D4AF37] opacity-80 group-hover:opacity-100 group-hover:-translate-x-1 transition-all mt-auto p-3 rounded-xl bg-white/[0.02]">
-              Decrypt Thread <ArrowRight className="h-3 w-3" />
+
+            <div className="lg:col-span-7 space-y-4">
+              <div className="flex flex-wrap items-center gap-4 text-[11px] font-mono uppercase tracking-[0.18em] text-neutral-400">
+                <span>
+                  {new Date(post.published_at).toLocaleDateString("en-US", {
+                    month: "short",
+                    day: "numeric",
+                    year: "numeric",
+                  })}
+                </span>
+                <span>&middot;</span>
+                <span className="inline-flex items-center gap-1">
+                  <Clock className="h-3 w-3" />
+                  {post.read_time || "4 min read"}
+                </span>
+              </div>
+
+              <h2 className="font-heading text-2xl sm:text-4xl font-bold uppercase tracking-tight text-white leading-[1.02]">
+                {post.title}
+              </h2>
+
+              <p className="text-sm sm:text-base text-neutral-400 leading-relaxed max-w-2xl">
+                {post.excerpt || `${post.content.slice(0, 160)}...`}
+              </p>
+
+              <div className="pt-2">
+                <Link href={`/blog/${post.slug}`} className="spacex-btn">
+                  <span>Read Playbook</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
             </div>
-          </Link>
+          </article>
         ))}
-      </div>
+      </section>
     </div>
   );
 }

@@ -9,6 +9,7 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-sans);
   --font-heading: var(--font-heading);
+  --font-mono: var(--font-mono);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-card: var(--card);
@@ -32,33 +33,33 @@
 }
 
 :root {
-  /* True Black Vercel/Linear Mode */
+  /* SpaceX-Grade Pure Black & Aerospace White Palette */
   --background: #000000;
-  --foreground: #ffffff;
-  
-  --card: #050505;
-  --card-foreground: #ffffff;
-  
-  --popover: #050505;
-  --popover-foreground: #ffffff;
-  
+  --foreground: #f0f0fa;
+
+  --card: rgba(255, 255, 255, 0.03);
+  --card-foreground: #f0f0fa;
+
+  --popover: #08080a;
+  --popover-foreground: #f0f0fa;
+
   --primary: #ffffff;
   --primary-foreground: #000000;
-  
-  --secondary: #171717;
-  --secondary-foreground: #ffffff;
-  
-  --muted: #171717;
-  --muted-foreground: #a3a3a3;
-  
-  --accent: #171717;
+
+  --secondary: rgba(255, 255, 255, 0.07);
+  --secondary-foreground: #f0f0fa;
+
+  --muted: rgba(255, 255, 255, 0.05);
+  --muted-foreground: #a1a1aa;
+
+  --accent: rgba(255, 255, 255, 0.12);
   --accent-foreground: #ffffff;
-  
-  --destructive: #ef4444;
-  --border: #262626;
-  --input: #262626;
-  --ring: #404040;
-  
+
+  --destructive: #ffffff;
+  --border: rgba(255, 255, 255, 0.12);
+  --input: rgba(255, 255, 255, 0.16);
+  --ring: rgba(255, 255, 255, 0.4);
+
   --radius: 0.75rem;
 }
 
@@ -66,7 +67,59 @@
   * {
     @apply border-border outline-ring/50;
   }
-  body {
-    @apply bg-background text-foreground antialiased selection:bg-white/20;
+  html {
+    scroll-behavior: smooth;
+    background-color: #000000;
   }
+  body {
+    @apply bg-black text-foreground antialiased selection:bg-white/25 selection:text-white;
+  }
+}
+
+/* SpaceX Ghost CTA + Minimal Surfaces for Subpages */
+.spacex-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.04);
+  color: #ffffff;
+  padding: 0.875rem 2rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition: background-color 260ms ease, color 260ms ease, border-color 260ms ease;
+}
+
+.spacex-btn:hover {
+  background: #ffffff;
+  color: #000000;
+  border-color: #ffffff;
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.025);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-panel-strong {
+  background: rgba(10, 10, 12, 0.94);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.glass-invert {
+  background: #ffffff;
+  border: 1px solid #ffffff;
+  color: #000000;
+}
+
+.headline-gradient {
+  color: #ffffff;
 }

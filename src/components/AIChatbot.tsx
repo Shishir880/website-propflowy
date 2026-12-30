@@ -1,153 +1,285 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import { X, Send, Bot, Sparkles, Terminal } from "lucide-react";
+import Link from "next/link";
+import { X, Send, Bot, Terminal, ArrowRight } from "lucide-react";
+
+interface ChatMessage {
+  role: "user" | "bot";
+  content: string;
+  cta?: { label: string; href: string };
+}
+
+const QUICK_PROMPTS = [
+  "How does 60s WhatsApp AI work?",
+  "What is included in the $149 Audit?",
+  "Which CRMs do you integrate?",
+  "Calculate my lost commissions",
+];
+
+function getLocalHelpResponse(query: string): {
+  content: string;
+  cta?: { label: string; href: string };
+} {
+  const q = query.toLowerCase();
+
+  if (q.includes("price") || q.includes("cost") || q.includes("149") || q.includes("750") || q.includes("package")) {
+    return {
+      content:
+        "PropFlowy starts with a $149 48-Hour Lead Audit + First Live AI Flow (one-time). Full Lead-to-Viewing Automation is $750 setup + $249/mo, and multi-project developer architectures are custom fixed-milestone scopes.",
+      cta: { label: "Book 15-Min Audit", href: "/book" },
+    };
+  }
+
+  if (q.includes("crm") || q.includes("hubspot") || q.includes("ghl") || q.includes("propspace") || q.includes("salesforce")) {
+    return {
+      content:
+        "We sync every WhatsApp, web form, Property Finder, and Bayut inquiry in real time into HubSpot, GoHighLevel, Salesforce, Pipedrive, or PropSpace—with clean budget tags and viewing status.",
+      cta: { label: "Book System Audit", href: "/book" },
+    };
+  }
+
+  if (q.includes("tool") || q.includes("calculat") || q.includes("roi") || q.includes("leak") || q.includes("commission")) {
+    return {
+      content:
+        "You can measure missed commissions, admin payroll waste, and copy ready-to-use WhatsApp qualification scripts right now in our Free Tools suite—no signup required.",
+      cta: { label: "Open Free Tools", href: "/tools" },
+    };
+  }
+
+  if (q.includes("whatsapp") || q.includes("portal") || q.includes("60") || q.includes("how")) {
+    return {
+      content:
+        "When a buyer messages on WhatsApp, Property Finder, Bayut, or your website, PropFlowy replies in under 60 seconds, screens budget, community, and timeline, and books confirmed viewings straight onto your advisor calendar.",
+      cta: { label: "Book 15-Min Audit", href: "/book" },
+    };
+  }
+
+  return {
+    content:
+      "PropFlowy engineers 24/7 AI inquiry automation for real estate agents, brokerages, and developers in Dubai and globally. Every engagement starts with a 15-minute operational audit to pinpoint lead leaks.",
+    cta: { label: "Book Business Audit", href: "/book" },
+  };
+}
 
 export default function AIChatbot() {
-  const API_URL = `${process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000"}/chat`;
+  const configuredApi = process.env.NEXT_PUBLIC_API_URL;
   const [isOpen, setIsOpen] = useState(false);
-  const [messages, setMessages] = useState<{role: 'user' | 'bot', content: string}[]>([
-    { role: 'bot', content: 'PropFlowy Intelligence initialized. How can I assist with your brokerage operations today?' }
+  const [messages, setMessages] = useState<ChatMessage[]>([
+    {
+      role: "bot",
+      content:
+        "PropFlowy AI Help online. Ask about 60-second WhatsApp & portal automation, CRM sync, pricing, or booking a 15-minute audit.",
+    },
   ]);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
-  const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  };
-
   useEffect(() => {
-    scrollToBottom();
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, isOpen]);
 
-  const handleSend = async (e?: React.FormEvent) => {
-    if (e) e.preventDefault();
-    if (!input.trim() || isLoading) return;
+  const sendMessage = async (text: string) => {
+    const userMessage = text.trim();
+    if (!userMessage || isLoading) return;
 
-    const userMessage = input.trim();
     setInput("");
-    setMessages(prev => [...prev, { role: 'user', content: userMessage }]);
+    setMessages((prev) => [...prev, { role: "user", content: userMessage }]);
     setIsLoading(true);
 
-    try {
-      const threadId = localStorage.getItem("propflowy_session_id") || "anonymous_thread";
-      
-      const response = await fetch(API_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: userMessage, thread_id: threadId })
-      });
-      
-      if (!response.ok) throw new Error("API Route unreachable");
-      if (!response.body) throw new Error("No response body");
-
-      const reader = response.body.getReader();
-      const decoder = new TextDecoder("utf-8");
-      let botReply = "";
-
-      setMessages(prev => [...prev, { role: 'bot', content: "" }]);
-
-      while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        botReply += decoder.decode(value, { stream: true });
-        
-        setMessages(prev => {
-          const newMsgs = [...prev];
-          newMsgs[newMsgs.length - 1] = { role: 'bot', content: botReply };
-          return newMsgs;
+    if (configuredApi) {
+      try {
+        const threadId =
+          localStorage.getItem("propflowy_session_id") || "anonymous_thread";
+        const response = await fetch(`${configuredApi}/chat`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: userMessage, thread_id: threadId }),
+          signal: AbortSignal.timeout(3000),
         });
+
+        if (response.ok && response.body) {
+          const reader = response.body.getReader();
+          const decoder = new TextDecoder("utf-8");
+          let botReply = "";
+
+          setMessages((prev) => [...prev, { role: "bot", content: "" }]);
+
+          while (true) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            botReply += decoder.decode(value, { stream: true });
+            setMessages((prev) => {
+              const updated = [...prev];
+              updated[updated.length - 1] = { role: "bot", content: botReply };
+              return updated;
+            });
+          }
+          setIsLoading(false);
+          return;
+        }
+      } catch {
+        // Fall through cleanly to local concierge response
       }
-    } catch (error) {
-      console.error("Chat API Error:", error);
-      setMessages(prev => [...prev, { role: 'bot', content: "Connection error. Please verify the API URL parameters." }]);
-    } finally {
-      setIsLoading(false);
     }
+
+    const fallback = getLocalHelpResponse(userMessage);
+    setMessages((prev) => [
+      ...prev,
+      { role: "bot", content: fallback.content, cta: fallback.cta },
+    ]);
+    setIsLoading(false);
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    sendMessage(input);
   };
 
   return (
     <>
-      <button 
-        onClick={() => setIsOpen(!isOpen)}
-        className="fixed bottom-6 right-6 z-50 h-16 w-16 bg-white rounded-full flex items-center justify-center shadow-[0_0_40px_rgba(255,255,255,0.15)] transition-transform duration-500 hover:scale-110 group border border-white/10"
-        aria-label="Toggle AI Chat"
+      <button
+        type="button"
+        onClick={() => setIsOpen((prev) => !prev)}
+        className="cursor-pointer fixed bottom-6 right-6 z-50 h-12 px-5 rounded-full bg-black/90 backdrop-blur-md border border-white/60 text-white hover:bg-white hover:text-black flex items-center gap-2.5 transition-all duration-200 shadow-[0_0_30px_rgba(0,0,0,0.8)]"
+        aria-label={isOpen ? "Close AI Help Assistant" : "Open AI Help Assistant"}
       >
-        {isOpen ? <X className="h-6 w-6 text-black" /> : <Sparkles className="h-6 w-6 text-black fill-black" />}
+        {isOpen ? (
+          <>
+            <X className="h-4 w-4" />
+            <span className="font-mono text-[11px] font-bold uppercase tracking-[0.16em]">
+              Close
+            </span>
+          </>
+        ) : (
+          <>
+            <Terminal className="h-4 w-4" />
+            <span className="font-mono text-[11px] font-bold uppercase tracking-[0.16em]">
+              AI Help
+            </span>
+          </>
+        )}
       </button>
 
       {isOpen && (
-        <div className="fixed bottom-28 right-6 z-50 w-[380px] h-[600px] max-h-[80vh] flex flex-col bg-[#050505] border border-white/[0.08] rounded-2xl shadow-[0_0_80px_rgba(255,255,255,0.05)] overflow-hidden animate-in slide-in-from-bottom-5 duration-300">
-          
+        <div className="fixed bottom-22 right-6 z-50 w-[370px] max-w-[calc(100vw-3rem)] h-[540px] max-h-[78vh] flex flex-col bg-black border border-white/25 shadow-[0_0_60px_rgba(0,0,0,0.95)] overflow-hidden">
           {/* Header */}
-          <div className="p-5 border-b border-white/[0.06] flex items-center gap-4 shrink-0 bg-white/[0.01] backdrop-blur-xl">
-            <div className="h-10 w-10 bg-white/5 rounded-xl flex items-center justify-center border border-white/10">
-              <Terminal className="h-5 w-5 text-white" />
-            </div>
-            <div>
-              <h3 className="font-heading font-semibold text-white tracking-tight">PropFlowy AI</h3>
-              <div className="flex items-center gap-2 mt-0.5">
-                <span className="relative flex h-1.5 w-1.5">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-green-500"></span>
-                </span>
-                <p className="text-[10px] text-neutral-400 uppercase tracking-widest font-bold">Systems Online</p>
+          <div className="px-5 py-4 border-b border-white/15 flex items-center justify-between bg-white/[0.02]">
+            <div className="flex items-center gap-3">
+              <div className="h-8 w-8 bg-white text-black flex items-center justify-center">
+                <Terminal className="h-4 w-4" />
+              </div>
+              <div>
+                <h3 className="font-heading text-sm font-bold uppercase tracking-wider text-white">
+                  PropFlowy AI Help
+                </h3>
+                <div className="flex items-center gap-1.5 mt-0.5">
+                  <span className="h-1.5 w-1.5 rounded-full bg-white animate-pulse" />
+                  <span className="font-mono text-[9px] text-neutral-400 uppercase tracking-[0.18em]">
+                    Online &middot; Dubai Desk
+                  </span>
+                </div>
               </div>
             </div>
+            <button
+              type="button"
+              onClick={() => setIsOpen(false)}
+              className="cursor-pointer text-neutral-400 hover:text-white p-1"
+              aria-label="Minimize"
+            >
+              <X className="h-4 w-4" />
+            </button>
           </div>
 
           {/* Messages */}
-          <div className="flex-1 overflow-y-auto p-5 flex flex-col gap-6 scrollbar-none">
+          <div className="flex-1 overflow-y-auto p-4 flex flex-col gap-4">
             {messages.map((msg, idx) => (
-              <div key={idx} className={`flex gap-3 ${msg.role === 'user' ? 'flex-row-reverse' : ''}`}>
-                {msg.role === 'bot' && (
-                  <div className="h-8 w-8 shrink-0 rounded-lg flex items-center justify-center bg-white/5 border border-white/10">
-                    <Bot className="h-4 w-4 text-neutral-300" />
+              <div
+                key={idx}
+                className={`flex gap-2.5 ${msg.role === "user" ? "flex-row-reverse" : ""}`}
+              >
+                {msg.role === "bot" && (
+                  <div className="h-7 w-7 shrink-0 flex items-center justify-center border border-white/20 bg-white/[0.04]">
+                    <Bot className="h-3.5 w-3.5 text-white" />
                   </div>
                 )}
-                <div className={`px-4 py-3 rounded-2xl max-w-[85%] text-sm leading-relaxed ${msg.role === 'user' ? 'bg-white text-black font-medium rounded-tr-sm' : 'bg-transparent text-neutral-300 border border-white/10 rounded-tl-sm'}`}>
-                  {msg.content}
+                <div className="max-w-[82%] space-y-2">
+                  <div
+                    className={`px-3.5 py-2.5 text-xs leading-relaxed ${
+                      msg.role === "user"
+                        ? "bg-white text-black font-medium"
+                        : "bg-white/[0.03] text-neutral-200 border border-white/15"
+                    }`}
+                  >
+                    {msg.content}
+                  </div>
+                  {msg.cta && (
+                    <Link
+                      href={msg.cta.href}
+                      onClick={() => setIsOpen(false)}
+                      className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-white border border-white/35 px-3 py-1.5 hover:bg-white hover:text-black transition-colors"
+                    >
+                      <span>{msg.cta.label}</span>
+                      <ArrowRight className="h-3 w-3" />
+                    </Link>
+                  )}
                 </div>
               </div>
             ))}
-            {isLoading && (
-              <div className="flex gap-3">
-                <div className="h-8 w-8 shrink-0 rounded-lg flex items-center justify-center bg-white/5 border border-white/10">
-                  <Bot className="h-4 w-4 text-neutral-300" />
+
+            {messages.length === 1 && (
+              <div className="pt-2 space-y-1.5">
+                <div className="font-mono text-[9px] uppercase tracking-[0.18em] text-neutral-500">
+                  Quick Questions
                 </div>
-                <div className="px-5 py-4 rounded-2xl bg-transparent border border-white/10 text-neutral-400 flex items-center gap-1.5 rounded-tl-sm">
-                  <div className="h-1.5 w-1.5 bg-neutral-500 rounded-full animate-bounce" style={{ animationDelay: '0ms' }} />
-                  <div className="h-1.5 w-1.5 bg-neutral-500 rounded-full animate-bounce" style={{ animationDelay: '150ms' }} />
-                  <div className="h-1.5 w-1.5 bg-neutral-500 rounded-full animate-bounce" style={{ animationDelay: '300ms' }} />
+                <div className="flex flex-wrap gap-1.5">
+                  {QUICK_PROMPTS.map((prompt) => (
+                    <button
+                      key={prompt}
+                      type="button"
+                      onClick={() => sendMessage(prompt)}
+                      className="cursor-pointer text-left text-[11px] text-neutral-300 border border-white/15 px-2.5 py-1.5 hover:border-white/50 hover:text-white transition-colors"
+                    >
+                      {prompt}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {isLoading && (
+              <div className="flex gap-2.5">
+                <div className="h-7 w-7 shrink-0 flex items-center justify-center border border-white/20 bg-white/[0.04]">
+                  <Bot className="h-3.5 w-3.5 text-white" />
+                </div>
+                <div className="px-4 py-3 border border-white/15 text-neutral-400 font-mono text-[10px] uppercase tracking-widest">
+                  Thinking...
                 </div>
               </div>
             )}
             <div ref={messagesEndRef} />
           </div>
 
-          {/* Input Area */}
-          <div className="p-4 bg-white/[0.01] border-t border-white/[0.06] backdrop-blur-xl">
-             <form onSubmit={handleSend} className="relative flex items-center">
-                <input 
-                  type="text" 
-                  value={input}
-                  onChange={(e) => setInput(e.target.value)}
-                  placeholder="Ask a question..."
-                  className="w-full h-12 bg-white/5 border border-white/10 rounded-xl pl-4 pr-12 text-sm text-white focus:outline-none focus:border-white/30 focus:shadow-[0_0_20px_rgba(255,255,255,0.05)] transition-all placeholder:text-neutral-600"
-                />
-                <button 
-                  type="submit"
-                  disabled={isLoading || !input.trim()}
-                  className="absolute right-2 h-8 w-8 rounded-lg bg-white flex items-center justify-center text-black hover:bg-neutral-200 disabled:opacity-50 disabled:bg-neutral-800 disabled:text-neutral-500 transition-colors"
-                >
-                   <Send className="h-4 w-4 ml-0.5" />
-                </button>
-             </form>
-             <div className="text-center mt-3 flex items-center justify-center gap-1.5 opacity-50">
-               <Sparkles className="h-2.5 w-2.5 text-neutral-400" />
-               <span className="text-[9px] text-neutral-400 font-bold tracking-widest uppercase">PropFlowy Core v2</span>
-             </div>
+          {/* Input */}
+          <div className="p-3.5 border-t border-white/15 bg-black">
+            <form onSubmit={handleSubmit} className="relative flex items-center">
+              <input
+                type="text"
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                placeholder="Ask about AI automation..."
+                className="w-full h-11 bg-white/[0.04] border border-white/20 pl-3.5 pr-11 text-xs text-white focus:outline-none focus:border-white placeholder:text-neutral-500"
+              />
+              <button
+                type="submit"
+                disabled={isLoading || !input.trim()}
+                className="cursor-pointer absolute right-1.5 h-8 w-8 bg-white text-black flex items-center justify-center hover:bg-neutral-200 disabled:opacity-35 transition-colors"
+                aria-label="Send message"
+              >
+                <Send className="h-3.5 w-3.5" />
+              </button>
+            </form>
           </div>
         </div>
       )}

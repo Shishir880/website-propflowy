@@ -1,157 +1,121 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
-import { Menu, X, Globe, ArrowRight } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { Menu, X } from "lucide-react";
+
+const NAV_LINKS = [
+  { label: "Home", href: "/" },
+  { label: "Free Tools", href: "/tools" },
+  { label: "Blog", href: "/blog" },
+  { label: "Audit", href: "/book" },
+];
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
-  const [lang, setLang] = useState<"EN" | "BN">("EN");
+  const [scrolled, setScrolled] = useState(false);
+  const pathname = usePathname();
 
-  const toggleLanguage = () => {
-    setLang(lang === "EN" ? "BN" : "EN");
-  };
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 36);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
-    <>
-      <header className="fixed top-0 z-[1000] w-full border-b border-white/[0.08] bg-black/60 backdrop-blur-md transition-all duration-300">
-        <div className="container mx-auto px-6 h-20 flex items-center justify-between max-w-7xl">
-          
-          <Link href="/" className="flex items-center gap-3 relative z-10" onClick={() => setIsOpen(false)}>
-            <div className="h-8 w-8 bg-[#D4AF37] rounded-md flex items-center justify-center shadow-[0_0_15px_rgba(212,175,55,0.4)] transition-transform hover:scale-110">
-              <span className="text-black font-bold text-sm">P</span>
-            </div>
-            <span className="font-heading font-semibold text-lg tracking-tight text-[#F8F5F2]">PropFlowy</span>
-          </Link>
-          
-          {/* Desktop Links */}
-          <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-neutral-400">
-            <Link href="/services" className="hover:text-white transition-colors">Services</Link>
-            <Link href="/proptech" className="hover:text-[#D4AF37] transition-colors font-bold text-white relative group">
-              Proptech Solutions
-              <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#D4AF37] transition-all group-hover:w-full" />
-            </Link>
-            <Link href="/work" className="hover:text-white transition-colors">Client Results</Link>
-            <Link href="/blog" className="hover:text-white transition-colors">Blog</Link>
-            <Link href="/pricing" className="hover:text-white transition-colors">Pricing</Link>
-          </nav>
-
-          {/* Desktop Actions */}
-          <div className="hidden md:flex items-center gap-6">
-            <button 
-              onClick={toggleLanguage} 
-              className="flex items-center gap-2 text-xs font-bold text-neutral-400 hover:text-white transition-colors uppercase tracking-widest bg-white/5 border border-white/10 px-3 py-1.5 rounded-full hover:bg-white/10"
-            >
-              <Globe className="h-3.5 w-3.5 text-[#D4AF37]" /> {lang}
-            </button>
-            
-            <Link href="/book">
-              <Button size="sm" className="bg-[#F5F5F0] text-black hover:bg-white font-semibold h-9 px-6 shadow-[0_0_20px_rgba(212,175,55,0.15)]">
-                 {lang === "EN" ? "Book AI Audit" : "ফ্রি এআই অডিট"}
-              </Button>
-            </Link>
-          </div>
-
-          {/* Mobile Toggle Button */}
-          <button 
-            className="md:hidden relative z-10 p-2 text-neutral-300 hover:text-white transition-colors"
-            onClick={() => setIsOpen(!isOpen)}
-            aria-label="Toggle Menu"
-          >
-            <Menu className="h-7 w-7" />
-          </button>
-        </div>
-      </header>
-
-      {/* Premium Sidebar Drawer (Right Side) */}
-      <div 
-        className={`fixed inset-0 z-[10000] transition-opacity duration-500 ${isOpen ? "opacity-100 visible" : "opacity-0 invisible pointer-events-none"}`}
-      >
-        {/* Backdrop Backdrop */}
-        <div 
-          className="absolute inset-0 bg-black/80 backdrop-blur-sm" 
+    <header
+      className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
+        scrolled
+          ? "bg-black/90 backdrop-blur-xl border-b border-white/10"
+          : "bg-gradient-to-b from-black/75 via-black/30 to-transparent"
+      }`}
+    >
+      <div className="max-w-7xl mx-auto px-6 md:px-10 h-20 flex items-center justify-between gap-6">
+        {/* Left: SpaceX-style Clean Wordmark */}
+        <Link
+          href="/"
+          className="flex items-center gap-3 group shrink-0"
           onClick={() => setIsOpen(false)}
-        />
-
-        {/* The Drawer Panel */}
-        <div 
-          className={`absolute inset-y-0 right-0 w-[85%] max-w-sm bg-[#050505] border-l border-white/10 shadow-2xl transition-transform duration-500 flex flex-col ${isOpen ? "translate-x-0" : "translate-x-full"}`}
         >
-          {/* Drawer Header */}
-          <div className="p-8 flex items-center justify-between border-b border-white/5">
-             <div className="flex items-center gap-2">
-                <div className="h-6 w-6 bg-[#D4AF37] rounded flex items-center justify-center">
-                   <span className="text-black font-bold text-xs">P</span>
-                </div>
-                <span className="font-heading font-medium text-white tracking-tight">Navigation</span>
-             </div>
-             <button 
-               onClick={() => setIsOpen(false)}
-               className="p-2 rounded-full bg-white/5 border border-white/10 text-neutral-400 hover:text-white transition-all hover:rotate-90"
-             >
-                <X className="h-6 w-6" />
-             </button>
-          </div>
+          <span className="font-heading font-bold text-xl sm:text-2xl tracking-[0.26em] uppercase text-white">
+            PROPFLOWY
+          </span>
+        </Link>
 
-          {/* Navigation Links */}
-          <nav className="p-8 flex flex-col gap-6 overflow-y-auto flex-1">
-             <Link 
-               href="/services" 
-               onClick={() => setIsOpen(false)}
-               className="group flex items-center justify-between text-2xl font-heading font-medium text-white hover:text-[#D4AF37] transition-colors"
-             >
-                Services <ArrowRight className="h-5 w-5 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
-             </Link>
-             <Link 
-               href="/proptech" 
-               onClick={() => setIsOpen(false)}
-               className="group flex items-center justify-between text-2xl font-heading font-medium text-white hover:text-[#D4AF37] transition-colors"
-             >
-                Proptech <ArrowRight className="h-5 w-5 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
-             </Link>
-             <Link 
-               href="/work" 
-               onClick={() => setIsOpen(false)}
-               className="group flex items-center justify-between text-2xl font-heading font-medium text-white hover:text-[#D4AF37] transition-colors"
-             >
-                Results <ArrowRight className="h-5 w-5 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
-             </Link>
-             <Link 
-               href="/blog" 
-               onClick={() => setIsOpen(false)}
-               className="group flex items-center justify-between text-2xl font-heading font-medium text-white hover:text-[#D4AF37] transition-colors"
-             >
-                Insights <ArrowRight className="h-5 w-5 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
-             </Link>
-             <Link 
-               href="/pricing" 
-               onClick={() => setIsOpen(false)}
-               className="group flex items-center justify-between text-2xl font-heading font-medium text-white hover:text-[#D4AF37] transition-colors"
-             >
-                Pricing <ArrowRight className="h-5 w-5 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
-             </Link>
+        {/* Center: Uppercase Tracked 4-Page Navigation */}
+        <nav
+          aria-label="Primary"
+          className="hidden lg:flex items-center gap-9 text-[11px] font-bold uppercase tracking-[0.18em]"
+        >
+          {NAV_LINKS.map((item) => {
+            const active =
+              item.href === "/"
+                ? pathname === "/"
+                : pathname.startsWith(item.href);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`transition-colors whitespace-nowrap ${
+                  active ? "text-white" : "text-white/70 hover:text-white"
+                }`}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
+        </nav>
+
+        {/* Right: Minimalist Ghost Action */}
+        <div className="hidden lg:flex items-center gap-4 shrink-0">
+          <Link
+            href="/book"
+            className="text-[11px] font-bold uppercase tracking-[0.16em] text-white border border-white/60 hover:bg-white hover:text-black px-5 py-2.5 rounded-full transition-all duration-200 whitespace-nowrap"
+          >
+            Book Audit
+          </Link>
+        </div>
+
+        {/* Mobile Menu Trigger */}
+        <button
+          type="button"
+          className="lg:hidden p-2 -mr-2 text-white hover:opacity-75 transition-opacity"
+          onClick={() => setIsOpen((prev) => !prev)}
+          aria-label={isOpen ? "Close menu" : "Open menu"}
+          aria-expanded={isOpen}
+        >
+          {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+        </button>
+      </div>
+
+      {/* Fullscreen/Drawer Mobile Menu */}
+      {isOpen && (
+        <div className="lg:hidden border-t border-white/15 bg-black/95 backdrop-blur-2xl px-6 py-8 space-y-5">
+          <nav aria-label="Mobile" className="flex flex-col divide-y divide-white/10">
+            {NAV_LINKS.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => setIsOpen(false)}
+                className="py-3.5 text-xs font-bold uppercase tracking-[0.18em] text-white/85 hover:text-white"
+              >
+                {item.label}
+              </Link>
+            ))}
           </nav>
-
-          {/* Footer Actions */}
-          <div className="p-8 border-t border-white/5 bg-white/[0.02] flex flex-col gap-4">
-             <button 
-               onClick={toggleLanguage} 
-               className="flex items-center justify-center gap-3 text-xs font-bold text-white transition-colors uppercase tracking-widest bg-white/5 border border-white/10 w-full h-12 rounded-xl"
-             >
-                <Globe className="h-4 w-4 text-[#D4AF37]" /> {lang === "EN" ? "English" : "বাংলা"}
-             </button>
-             <Link href="/book" onClick={() => setIsOpen(false)} className="w-full">
-                <Button size="lg" className="w-full bg-[#F5F5F0] text-black font-bold h-14 text-base">
-                   {lang === "EN" ? "Book Free AI Audit" : "ফ্রি এআই অডিট বুকিং"}
-                </Button>
-             </Link>
-             <div className="text-center mt-2">
-                <p className="text-[10px] text-neutral-500 font-bold uppercase tracking-widest">PropFlowy Enterprise v2.1</p>
-             </div>
+          <div className="pt-2">
+            <Link
+              href="/book"
+              onClick={() => setIsOpen(false)}
+              className="spacex-btn w-full text-center"
+            >
+              Book Business Audit
+            </Link>
           </div>
         </div>
-      </div>
-    </>
+      )}
+    </header>
   );
 }

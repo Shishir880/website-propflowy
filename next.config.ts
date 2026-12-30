@@ -42,6 +42,14 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  async redirects() {
+    return [
+      { source: '/services', destination: '/#capabilities', permanent: false },
+      { source: '/pricing', destination: '/#engagement', permanent: false },
+      { source: '/work', destination: '/#capabilities', permanent: false },
+      { source: '/proptech', destination: '/#ai-automation', permanent: false },
+    ];
+  },
 };
 
 export default nextConfig;

@@ -3,47 +3,82 @@ import { ArrowLeft, ShieldCheck } from "lucide-react";
 
 export default function PrivacyPage() {
   return (
-    <div className="w-full max-w-4xl mx-auto px-6 pt-32 pb-24 text-neutral-400 font-sans leading-relaxed">
-      <Link href="/" className="inline-flex items-center text-[#D4AF37] hover:text-white mb-12 text-xs font-bold uppercase tracking-widest transition-colors">
-        <ArrowLeft className="h-3 w-3 mr-2" /> Back to Safety
-      </Link>
-      
-      <div className="flex items-center gap-3 mb-8">
-        <ShieldCheck className="h-8 w-8 text-[#D4AF37]" />
-        <h1 className="text-4xl font-heading font-medium text-white tracking-tight">Privacy Policy</h1>
-      </div>
+    <div className="bg-black text-white min-h-screen">
+      {/* SpaceX Editorial Hero Header */}
+      <section className="border-b border-white/15 pt-36 pb-14 px-6 sm:px-10">
+        <div className="max-w-4xl mx-auto space-y-5">
+          <Link
+            href="/"
+            className="inline-flex items-center font-mono text-[11px] uppercase tracking-[0.2em] text-neutral-400 hover:text-white transition-colors"
+          >
+            <ArrowLeft className="h-3.5 w-3.5 mr-2" /> Back to Home
+          </Link>
+          <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.22em] text-neutral-400">
+            <ShieldCheck className="h-4 w-4 text-white" />
+            <span>PropFlowy · Data Governance</span>
+          </div>
+          <h1 className="font-heading text-4xl sm:text-6xl font-bold uppercase tracking-tight text-white leading-[0.95]">
+            Privacy Policy
+          </h1>
+        </div>
+      </section>
 
-      <div className="space-y-8">
-        <section>
-          <h2 className="text-xl font-heading text-[#F8F5F2] mb-4">1. Data Architecture</h2>
-          <p>
-            PropFlowy engineers elite AI solutions with a "Privacy by Design" philosophy. We do not store unencrypted PII (Personally Identifiable Information) on public clouds. 
-            All lead data captured via our AI agents is transmitted via TLS 1.3 encryption directly to your authorized CRM endpoints.
+      {/* Open Hairline Prose */}
+      <section className="max-w-4xl mx-auto px-6 sm:px-10 py-14 sm:py-20 divide-y divide-white/15">
+        <div className="pb-10 space-y-3">
+          <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-neutral-500">
+            01 · Infrastructure
+          </div>
+          <h2 className="font-heading text-2xl font-bold uppercase tracking-tight text-white">
+            Data Architecture &amp; Isolated Keys
+          </h2>
+          <p className="text-sm sm:text-base text-neutral-300 leading-relaxed max-w-2xl">
+            PropFlowy builds lead intake workflows with isolated API keys and
+            encrypted transport (TLS). Lead details captured through your
+            WhatsApp, web chat, or email workflows are routed directly to your
+            authorized CRM and calendar endpoints.
           </p>
-        </section>
+        </div>
 
-        <section>
-          <h2 className="text-xl font-heading text-[#F8F5F2] mb-4">2. AI Training Transparency</h2>
-          <p>
-            We utilize "Isolated Cloud Reasoning." Your proprietary property data and broker conversation history are never used to train global public models like GPT-4 or Claude 3.5. 
-            The weights of your custom AI agents belong exclusively to your organization.
+        <div className="py-10 space-y-3">
+          <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-neutral-500">
+            02 · Model Governance
+          </div>
+          <h2 className="font-heading text-2xl font-bold uppercase tracking-tight text-white">
+            AI Model &amp; Knowledge Isolation
+          </h2>
+          <p className="text-sm sm:text-base text-neutral-300 leading-relaxed max-w-2xl">
+            Your approved business knowledge base and prospect conversations are
+            isolated to your environment and are never shared across clients or
+            used to train public foundation models.
           </p>
-        </section>
+        </div>
 
-        <section>
-          <h2 className="text-xl font-heading text-[#F8F5F2] mb-4">3. Lead Retention</h2>
-          <p>
-            Partial leads are stored for a maximum of 30 days on our staging cache before automated purging, unless synchronized to a permanent CRM. 
-            You retain the absolute right to request a full "Digital Wipe" of any data associated with your account at any time.
+        <div className="py-10 space-y-3">
+          <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-neutral-500">
+            03 · Lifecycle Control
+          </div>
+          <h2 className="font-heading text-2xl font-bold uppercase tracking-tight text-white">
+            Retention &amp; Deletion
+          </h2>
+          <p className="text-sm sm:text-base text-neutral-300 leading-relaxed max-w-2xl">
+            Transient staging logs are retained only as needed for debugging and
+            reliability monitoring during your support window. You may request
+            export or deletion of your workflow data at any time via{" "}
+            <a
+              href="mailto:info@propflowy.com"
+              className="text-white font-semibold underline underline-offset-4 hover:text-neutral-300"
+            >
+              info@propflowy.com
+            </a>
+            .
           </p>
-        </section>
+        </div>
 
-        <section className="pt-8 border-t border-white/5">
-          <p className="text-xs text-neutral-600 italic">
-            Last Updated: March 2026. For specific legal inquiries, contact legal@propflowy.com
-          </p>
-        </section>
-      </div>
+        <div className="pt-8 font-mono text-xs uppercase tracking-[0.16em] text-neutral-500">
+          Last Updated: December 2026 &middot; Contact: info@propflowy.com
+        </div>
+      </section>
     </div>
   );
 }

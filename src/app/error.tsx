@@ -12,33 +12,32 @@ export default function ErrorBoundary({
   reset: () => void;
 }) {
   useEffect(() => {
-    // Log the error securely without exposing stack traces to the user UI
-    console.error("PropFlowy Zero-Trust Guard Caught Exception:", error);
+    console.error("PropFlowy Error Boundary:", error);
   }, [error]);
 
   return (
-    <div className="min-h-screen bg-[#050505] flex flex-col items-center justify-center p-6 text-center font-sans tracking-tight">
-      <div className="h-24 w-24 rounded-full bg-red-500/10 flex items-center justify-center mb-8 border border-red-500/20 shadow-[0_0_50px_rgba(239,68,68,0.15)] relative animate-pulse">
-        <div className="absolute inset-0 rounded-full border border-red-500/40 animate-ping opacity-20"></div>
-        <ShieldAlert className="h-10 w-10 text-red-500" />
-      </div>
-      
-      <h2 className="text-4xl font-heading text-[#F8F5F2] mb-6 font-medium">System Anomaly Intercepted.</h2>
-      
-      <p className="text-neutral-400 mb-10 max-w-lg leading-relaxed text-lg">
-        Our zero-trust architecture has paused the session rendering due to an unexpected memory state. Your data is perfectly secure. 
-      </p>
-      
-      <Button 
-        onClick={() => reset()}
-        className="h-14 px-10 text-base bg-[#D4AF37] text-black hover:bg-white font-bold transition-all shadow-[0_0_30px_rgba(212,175,55,0.2)] hover:scale-[1.03]"
-      >
-        Reboot Secure Session
-      </Button>
+    <div className="min-h-[75vh] flex flex-col items-center justify-center p-6 text-center">
+      <div className="glass-panel-strong rounded-3xl p-8 sm:p-10 max-w-md flex flex-col items-center">
+        <div className="h-16 w-16 rounded-2xl bg-white/10 border border-white/25 flex items-center justify-center mb-6">
+          <ShieldAlert className="h-7 w-7 text-white" />
+        </div>
 
-      <p className="mt-12 text-xs font-mono text-neutral-600 uppercase tracking-widest">
-        PropFlowy Architecture v1.5.0
-      </p>
+        <h2 className="text-2xl sm:text-3xl font-heading font-semibold text-white mb-3">
+          Something went wrong.
+        </h2>
+
+        <p className="text-neutral-300 mb-8 leading-relaxed text-sm sm:text-base">
+          An unexpected rendering error occurred. You can retry loading this
+          view safely below.
+        </p>
+
+        <Button
+          onClick={() => reset()}
+          className="h-10 px-6 bg-white hover:bg-neutral-200 text-black font-semibold rounded-lg"
+        >
+          Try Again
+        </Button>
+      </div>
     </div>
   );
 }
