@@ -25,7 +25,7 @@ export default function HomePage() {
         <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-10 pb-16 md:pb-20 pt-32">
           <div className="max-w-3xl space-y-4">
             <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-white/80">
-              PropFlowy &middot; Dubai, United Arab Emirates
+              PropFlowy &middot; Global Real Estate AI Systems
             </p>
 
             <h1 className="font-heading text-4xl sm:text-6xl lg:text-[4.4rem] font-bold uppercase tracking-tight leading-[0.94] text-white">
@@ -51,7 +51,7 @@ export default function HomePage() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/images/ai-ml-skyline.jpg"
-          alt="Dubai waterfront towers at night"
+          alt="Modern waterfront luxury skyline at night"
           className="absolute inset-0 w-full h-full object-cover object-center opacity-85"
         />
         <div
@@ -109,7 +109,7 @@ export default function HomePage() {
 
             <p className="text-sm sm:text-base text-white/85 leading-relaxed">
               Replaces manual spreadsheets and repetitive brochure replies across
-              HubSpot, GoHighLevel, Salesforce, and PropSpace—24/7.
+              HubSpot, GoHighLevel, Salesforce, Follow Up Boss, and Pipedrive—24/7.
             </p>
 
             <div className="pt-3">
@@ -166,7 +166,7 @@ export default function HomePage() {
           <div aria-hidden="true" className="h-16 w-px bg-white/30 mx-auto" />
 
           <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-neutral-400">
-            Shishir Rahman &middot; PropFlowy &middot; Dubai, UAE
+            Shishir Rahman &middot; PropFlowy &middot; Global
           </p>
 
           <h2 className="font-heading text-3xl sm:text-5xl font-bold uppercase tracking-tight text-white leading-[1.02]">

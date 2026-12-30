@@ -85,8 +85,8 @@ export default function TermsPage() {
         </div>
 
         <div className="pt-8 font-mono text-xs uppercase tracking-[0.16em] text-neutral-500">
-          &copy; {new Date().getFullYear()} PropFlowy &middot; Dubai, United
-          Arab Emirates. All rights reserved.
+          &copy; {new Date().getFullYear()} PropFlowy &middot; Global Real Estate
+          AI Systems. All rights reserved.
         </div>
       </section>
     </div>

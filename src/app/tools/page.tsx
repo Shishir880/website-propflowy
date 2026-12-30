@@ -95,7 +95,7 @@ export default function FreeToolsPage() {
   const [scenario, setScenario] = useState<(typeof SCRIPT_SCENARIOS)[number]["id"]>("new-lead");
   const [agentName, setAgentName] = useState("Shishir");
   const [brandName, setBrandName] = useState("PropFlowy Realty");
-  const [areaName, setAreaName] = useState("Dubai Marina");
+  const [areaName, setAreaName] = useState("Downtown Waterfront");
   const [copiedScript, setCopiedScript] = useState(false);
 
   const generatedScript = useMemo(() => {

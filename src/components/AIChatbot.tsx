@@ -31,10 +31,10 @@ function getLocalHelpResponse(query: string): {
     };
   }
 
-  if (q.includes("crm") || q.includes("hubspot") || q.includes("ghl") || q.includes("propspace") || q.includes("salesforce")) {
+  if (q.includes("crm") || q.includes("hubspot") || q.includes("ghl") || q.includes("follow up boss") || q.includes("salesforce")) {
     return {
       content:
-        "We sync every WhatsApp, web form, Property Finder, and Bayut inquiry in real time into HubSpot, GoHighLevel, Salesforce, Pipedrive, or PropSpace—with clean budget tags and viewing status.",
+        "We sync every WhatsApp, web form, and property portal inquiry in real time into HubSpot, GoHighLevel, Salesforce, Follow Up Boss, or Pipedrive—with clean budget tags and viewing status.",
       cta: { label: "Book System Audit", href: "/book" },
     };
   }
@@ -50,14 +50,14 @@ function getLocalHelpResponse(query: string): {
   if (q.includes("whatsapp") || q.includes("portal") || q.includes("60") || q.includes("how")) {
     return {
       content:
-        "When a buyer messages on WhatsApp, Property Finder, Bayut, or your website, PropFlowy replies in under 60 seconds, screens budget, community, and timeline, and books confirmed viewings straight onto your advisor calendar.",
+        "When a buyer messages on WhatsApp, property portals, or your website, PropFlowy replies in under 60 seconds, screens budget, neighborhood, and timeline, and books confirmed viewings straight onto your advisor calendar.",
       cta: { label: "Book 15-Min Audit", href: "/book" },
     };
   }
 
   return {
     content:
-      "PropFlowy engineers 24/7 AI inquiry automation for real estate agents, brokerages, and developers in Dubai and globally. Every engagement starts with a 15-minute operational audit to pinpoint lead leaks.",
+      "PropFlowy engineers 24/7 AI inquiry automation for real estate agents, brokerages, and developers worldwide. Every engagement starts with a 15-minute operational audit to pinpoint lead leaks.",
     cta: { label: "Book Business Audit", href: "/book" },
   };
 }
@@ -102,17 +102,20 @@ export default function AIChatbot() {
         if (response.ok && response.body) {
           const reader = response.body.getReader();
           const decoder = new TextDecoder("utf-8");
-          let botReply = "";
 
           setMessages((prev) => [...prev, { role: "bot", content: "" }]);
 
           while (true) {
             const { done, value } = await reader.read();
             if (done) break;
-            botReply += decoder.decode(value, { stream: true });
+            const chunk = decoder.decode(value, { stream: true });
             setMessages((prev) => {
               const updated = [...prev];
-              updated[updated.length - 1] = { role: "bot", content: botReply };
+              const last = updated[updated.length - 1];
+              updated[updated.length - 1] = {
+                role: "bot",
+                content: (last?.content ?? "") + chunk,
+              };
               return updated;
             });
           }
@@ -177,7 +180,7 @@ export default function AIChatbot() {
                 <div className="flex items-center gap-1.5 mt-0.5">
                   <span className="h-1.5 w-1.5 rounded-full bg-white animate-pulse" />
                   <span className="font-mono text-[9px] text-neutral-400 uppercase tracking-[0.18em]">
-                    Online &middot; Dubai Desk
+                    Online &middot; Global Desk
                   </span>
                 </div>
               </div>

@@ -142,7 +142,7 @@ export default async function BlogPostPage({
                 {post.author || "Shishir Rahman"}
               </div>
               <div className="text-xs font-mono text-neutral-400">
-                Founder, PropFlowy &bull; Dubai, UAE
+                Founder, PropFlowy &bull; Global Real Estate AI
               </div>
             </div>
           </div>

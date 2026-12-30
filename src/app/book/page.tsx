@@ -132,7 +132,7 @@ export default function BookPage() {
         <div className="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-10 pt-36 pb-14">
           <div className="max-w-3xl space-y-4">
             <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-neutral-300">
-              PropFlowy &middot; Dubai, United Arab Emirates
+              PropFlowy &middot; Global Real Estate AI Systems
             </div>
             <h1 className="font-heading text-4xl sm:text-6xl lg:text-7xl font-bold uppercase tracking-tight text-white leading-[0.94]">
               Book Your 15-Min Business Audit.
@@ -190,7 +190,7 @@ export default function BookPage() {
                 </h2>
                 <p className="text-sm text-neutral-400 leading-relaxed">
                   Isolated credentials, honest AI identity disclosure, and
-                  strict client data privacy across Dubai &amp; global portfolios.
+                  strict client data privacy across international real estate portfolios.
                 </p>
               </div>
             </div>
@@ -257,7 +257,7 @@ export default function BookPage() {
                         setFormData({ ...formData, phone: e.target.value })
                       }
                       className="bg-black border-white/25 h-11 px-3.5 rounded-none text-white placeholder:text-neutral-500 focus-visible:ring-1 focus-visible:ring-white"
-                      placeholder="+971 50 000 0000"
+                      placeholder="+1 (555) 014-2890"
                       required
                     />
                   </div>

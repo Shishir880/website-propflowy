@@ -30,9 +30,9 @@ export const metadata: Metadata = {
   title:
     "PropFlowy | Real Estate Business Transformation Through AI & Intelligent Systems",
   description:
-    "Real Estate AI Automation Systems by Shishir Rahman in Dubai, UAE. 60-second WhatsApp & portal buyer qualification, automated viewing scheduling, and CRM workflow automation for revenue growth, cost optimization, and operational excellence.",
+    "Global Real Estate AI Automation Systems by Shishir Rahman. 60-second WhatsApp, web, and portal buyer qualification, automated viewing scheduling, and CRM workflow automation for revenue growth, cost optimization, and operational excellence.",
   keywords: [
-    "Dubai Real Estate AI Automation",
+    "Global Real Estate AI Automation",
     "Real Estate WhatsApp Automation",
     "Property Lead Qualification AI",
     "PropFlowy",
@@ -46,13 +46,13 @@ export const metadata: Metadata = {
     title:
       "PropFlowy | Real Estate Business Transformation Through AI & Intelligent Systems",
     description:
-      "Revenue Growth, Cost Optimization & Operational Excellence for real estate leaders in Dubai, United Arab Emirates.",
+      "Revenue Growth, Cost Optimization & Operational Excellence for real estate leaders worldwide.",
   },
   twitter: {
     card: "summary_large_image",
     title: "PropFlowy | Real Estate AI Automation Systems",
     description:
-      "Real Estate Business Transformation Through AI & Intelligent Systems — Dubai, UAE.",
+      "Real Estate Business Transformation Through AI & Intelligent Systems — Worldwide.",
   },
   robots: "index, follow",
 };
@@ -70,11 +70,7 @@ export default function RootLayout({
       "@type": "Person",
       name: "Shishir Rahman",
     },
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Dubai",
-      addressCountry: "AE",
-    },
+    areaServed: "Worldwide",
     description:
       "Real Estate Business Transformation Through AI & Intelligent Systems: 24/7 WhatsApp and portal inquiry automation, buyer pre-screening, viewing scheduling, and CRM integration.",
   };
@@ -106,7 +102,7 @@ export default function RootLayout({
         <footer className="relative z-10 bg-black border-t border-white/10">
           <div className="max-w-7xl mx-auto px-6 md:px-10 py-10 flex flex-col md:flex-row items-center justify-between gap-6 text-[11px] font-semibold uppercase tracking-[0.14em] text-neutral-400">
             <div>
-              PROPFLOWY &copy; {new Date().getFullYear()} &bull; DUBAI, UNITED ARAB EMIRATES
+              PROPFLOWY &copy; {new Date().getFullYear()} &bull; GLOBAL REAL ESTATE AI SYSTEMS
             </div>
 
             <div className="flex flex-wrap items-center justify-center gap-6 md:gap-8 text-white/80">

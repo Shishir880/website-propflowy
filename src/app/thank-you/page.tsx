@@ -8,7 +8,7 @@ export default function ThankYouPage() {
       <section className="relative min-h-screen w-full flex items-center justify-center overflow-hidden bg-black px-6 pt-32 pb-24">
         <img
           src="/images/ai-ml-skyline.jpg"
-          alt="PropFlowy Dubai headquarters skyline"
+          alt="PropFlowy global real estate skyline"
           className="absolute inset-0 w-full h-full object-cover opacity-35"
         />
         <div

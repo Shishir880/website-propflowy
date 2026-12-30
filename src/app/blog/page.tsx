@@ -30,7 +30,7 @@ export default async function BlogIndexPage() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/images/ai-ml-skyline.jpg"
-          alt="PropFlowy Dubai field insights header"
+          alt="PropFlowy global field insights header"
           className="absolute inset-0 w-full h-full object-cover object-center opacity-75"
         />
         <div
