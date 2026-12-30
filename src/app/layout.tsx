@@ -101,7 +101,7 @@ export default function RootLayout({
 
         {/* Minimalist SpaceX-Style Footer */}
         <footer className="relative z-10 bg-black/90 backdrop-blur-md border-t border-white/15">
-          <div className="max-w-7xl mx-auto px-6 md:px-10 py-10 flex flex-col md:flex-row items-center justify-between gap-6 text-[11px] font-semibold uppercase tracking-[0.14em] text-neutral-400">
+          <div className="max-w-[1400px] mx-auto px-6 md:px-14 lg:px-16 py-10 flex flex-col md:flex-row items-center justify-between gap-6 text-[11px] font-semibold uppercase tracking-[0.14em] text-neutral-400">
             <div>
               PROPFLOWY &copy; {new Date().getFullYear()} &bull; AI &middot; ML
               &middot; DL &middot; CV &middot; DRONE PROPTECH

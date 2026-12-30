@@ -33,7 +33,7 @@ export default function Navbar() {
           : "bg-gradient-to-b from-black/80 via-black/35 to-transparent"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-6 md:px-10 h-20 flex items-center justify-between gap-6">
+      <div className="max-w-[1400px] mx-auto px-6 md:px-14 lg:px-16 h-20 flex items-center justify-between gap-6">
         {/* Left: SpaceX-style Clean Wordmark */}
         <Link
           href="/"

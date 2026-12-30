@@ -52,14 +52,14 @@ const AUDIT_FLOW = [
 export default function HomePage() {
   return (
     <div className="w-full text-white">
-      {/* ═══ HERO: FULL-VIEWPORT 3D SCROLL VIDEO (CLEAN, ZERO LINES) ═══ */}
-      <section className="relative min-h-screen w-full flex items-end overflow-hidden">
+      {/* ═══ HERO: FULL-VIEWPORT 3D SCROLL VIDEO (BALANCED POSITION FOR ALL MONITORS) ═══ */}
+      <section className="relative min-h-[92svh] md:min-h-screen w-full flex items-center overflow-hidden">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black via-black/40 to-black/20"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black via-black/40 to-black/25"
         />
 
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-12 pb-20 md:pb-24 pt-36">
+        <div className="relative z-10 w-full max-w-[1400px] mx-auto px-6 md:px-14 lg:px-16 pt-28 pb-20 md:pb-32">
           <div className="max-w-3xl space-y-5">
             <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-zinc-400">
               PROPFLOWY · REAL ESTATE AI AUTOMATION
@@ -95,7 +95,7 @@ export default function HomePage() {
         {AI_VIDEO_SERVICES.map((svc) => (
           <section
             key={svc.code}
-            className="relative min-h-[88vh] w-full flex items-end overflow-hidden bg-black"
+            className="relative min-h-[82svh] md:min-h-[86vh] w-full flex items-center overflow-hidden bg-black"
           >
             <video
               autoPlay
@@ -115,7 +115,7 @@ export default function HomePage() {
               className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/80 via-black/25 to-transparent"
             />
 
-            <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-12 pb-20 md:pb-24 pt-32">
+            <div className="relative z-10 w-full max-w-[1400px] mx-auto px-6 md:px-14 lg:px-16 py-24 md:pb-32">
               <div className="max-w-2xl space-y-5">
                 <p className="font-mono text-[11px] uppercase tracking-[0.26em] text-zinc-300">
                   {svc.code}
@@ -142,8 +142,8 @@ export default function HomePage() {
       </div>
 
       {/* ═══ CLEAN AUDIT-FIRST PROCESS (ZERO LINES, ZERO CARDS) ═══ */}
-      <section className="bg-black py-28 md:py-36 px-6 md:px-12">
-        <div className="max-w-7xl mx-auto">
+      <section className="bg-black py-28 md:py-36 px-6 md:px-14 lg:px-16">
+        <div className="max-w-[1400px] mx-auto">
           <div className="max-w-2xl mb-16 space-y-3">
             <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-zinc-500">
               HOW WE WORK · FIXED-SCOPE FROM $149
