@@ -14,7 +14,7 @@ const QUICK_PROMPTS = [
   "How does 60s WhatsApp AI work?",
   "What is included in the $149 Audit?",
   "Which CRMs do you integrate?",
-  "Calculate my lost commissions",
+  "Explore Future AI, ML, CV & Drones",
 ];
 
 function getLocalHelpResponse(query: string): {
@@ -23,7 +23,13 @@ function getLocalHelpResponse(query: string): {
 } {
   const q = query.toLowerCase();
 
-  if (q.includes("price") || q.includes("cost") || q.includes("149") || q.includes("750") || q.includes("package")) {
+  if (
+    q.includes("price") ||
+    q.includes("cost") ||
+    q.includes("149") ||
+    q.includes("750") ||
+    q.includes("package")
+  ) {
     return {
       content:
         "PropFlowy starts with a $149 48-Hour Lead Audit + First Live AI Flow (one-time). Full Lead-to-Viewing Automation is $750 setup + $249/mo, and multi-project developer architectures are custom fixed-milestone scopes.",
@@ -31,7 +37,13 @@ function getLocalHelpResponse(query: string): {
     };
   }
 
-  if (q.includes("crm") || q.includes("hubspot") || q.includes("ghl") || q.includes("follow up boss") || q.includes("salesforce")) {
+  if (
+    q.includes("crm") ||
+    q.includes("hubspot") ||
+    q.includes("ghl") ||
+    q.includes("follow up boss") ||
+    q.includes("salesforce")
+  ) {
     return {
       content:
         "We sync every WhatsApp, web form, and property portal inquiry in real time into HubSpot, GoHighLevel, Salesforce, Follow Up Boss, or Pipedrive—with clean budget tags and viewing status.",
@@ -39,15 +51,27 @@ function getLocalHelpResponse(query: string): {
     };
   }
 
-  if (q.includes("tool") || q.includes("calculat") || q.includes("roi") || q.includes("leak") || q.includes("commission")) {
+  if (
+    q.includes("future") ||
+    q.includes("ml") ||
+    q.includes("deep") ||
+    q.includes("drone") ||
+    q.includes("vision") ||
+    q.includes("proptech")
+  ) {
     return {
       content:
-        "You can measure missed commissions, admin payroll waste, and copy ready-to-use WhatsApp qualification scripts right now in our Free Tools suite—no signup required.",
-      cta: { label: "Open Free Tools", href: "/tools" },
+        "PropFlowy starts today with AI Automation & Business Audits, and our long-term PropTech lab converges Artificial Intelligence, Machine Learning, Deep Learning, Computer Vision, and Autonomous Drones.",
+      cta: { label: "Explore Future Tech", href: "/future" },
     };
   }
 
-  if (q.includes("whatsapp") || q.includes("portal") || q.includes("60") || q.includes("how")) {
+  if (
+    q.includes("whatsapp") ||
+    q.includes("portal") ||
+    q.includes("60") ||
+    q.includes("how")
+  ) {
     return {
       content:
         "When a buyer messages on WhatsApp, property portals, or your website, PropFlowy replies in under 60 seconds, screens budget, neighborhood, and timeline, and books confirmed viewings straight onto your advisor calendar.",
@@ -127,12 +151,14 @@ export default function AIChatbot() {
       }
     }
 
-    const fallback = getLocalHelpResponse(userMessage);
-    setMessages((prev) => [
-      ...prev,
-      { role: "bot", content: fallback.content, cta: fallback.cta },
-    ]);
-    setIsLoading(false);
+    setTimeout(() => {
+      const reply = getLocalHelpResponse(userMessage);
+      setMessages((prev) => [
+        ...prev,
+        { role: "bot", content: reply.content, cta: reply.cta },
+      ]);
+      setIsLoading(false);
+    }, 320);
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -144,9 +170,9 @@ export default function AIChatbot() {
     <>
       <button
         type="button"
-        onClick={() => setIsOpen((prev) => !prev)}
-        className="cursor-pointer fixed bottom-6 right-6 z-50 h-12 px-5 rounded-full bg-black/90 backdrop-blur-md border border-white/60 text-white hover:bg-white hover:text-black flex items-center gap-2.5 transition-all duration-200 shadow-[0_0_30px_rgba(0,0,0,0.8)]"
-        aria-label={isOpen ? "Close AI Help Assistant" : "Open AI Help Assistant"}
+        onClick={() => setIsOpen(!isOpen)}
+        aria-label="Toggle PropFlowy AI Help"
+        className="cursor-pointer fixed bottom-6 right-6 z-50 flex items-center gap-2.5 bg-black/90 hover:bg-white hover:text-black text-white border border-white/60 px-4 py-3 rounded-full shadow-2xl transition-all duration-200 backdrop-blur-md"
       >
         {isOpen ? (
           <>
@@ -167,7 +193,6 @@ export default function AIChatbot() {
 
       {isOpen && (
         <div className="fixed bottom-22 right-6 z-50 w-[370px] max-w-[calc(100vw-3rem)] h-[540px] max-h-[78vh] flex flex-col bg-black border border-white/25 shadow-[0_0_60px_rgba(0,0,0,0.95)] overflow-hidden">
-          {/* Header */}
           <div className="px-5 py-4 border-b border-white/15 flex items-center justify-between bg-white/[0.02]">
             <div className="flex items-center gap-3">
               <div className="h-8 w-8 bg-white text-black flex items-center justify-center">
@@ -195,7 +220,6 @@ export default function AIChatbot() {
             </button>
           </div>
 
-          {/* Messages */}
           <div className="flex-1 overflow-y-auto p-4 flex flex-col gap-4">
             {messages.map((msg, idx) => (
               <div
@@ -264,7 +288,6 @@ export default function AIChatbot() {
             <div ref={messagesEndRef} />
           </div>
 
-          {/* Input */}
           <div className="p-3.5 border-t border-white/15 bg-black">
             <form onSubmit={handleSubmit} className="relative flex items-center">
               <input

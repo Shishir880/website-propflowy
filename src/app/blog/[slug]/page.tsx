@@ -1,30 +1,33 @@
-import type { Metadata } from "next";
-import { ArrowLeft, ArrowRight, CalendarDays, Clock, Tag, User } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { STATIC_POSTS, Post } from "@/lib/static-blogs";
+import type { Metadata } from "next";
+import { ArrowLeft, ArrowRight, Clock } from "lucide-react";
+import { STATIC_POSTS, type Post } from "@/lib/static-blogs";
 
-async function resolvePost(slug: string): Promise<Post | null> {
-  const staticMatch = STATIC_POSTS.find((p) => p.slug === slug);
-  if (staticMatch) return staticMatch;
+export const revalidate = 60;
 
+async function getPost(slug: string): Promise<Post | undefined> {
   const configuredApi = process.env.NEXT_PUBLIC_API_URL;
   if (configuredApi) {
     try {
       const res = await fetch(`${configuredApi}/blogs/${slug}`, {
-        next: { revalidate: 300 },
-        signal: AbortSignal.timeout(1500),
+        next: { revalidate: 60 },
+        signal: AbortSignal.timeout(2500),
       });
-      if (res.ok) return await res.json();
+      if (res.ok) {
+        return (await res.json()) as Post;
+      }
     } catch {
-      return null;
+      // Fall back to static registry
     }
   }
-  return null;
+  return STATIC_POSTS.find((p) => p.slug === slug);
 }
 
 export async function generateStaticParams() {
-  return STATIC_POSTS.map((p) => ({ slug: p.slug }));
+  return STATIC_POSTS.map((post) => ({
+    slug: post.slug,
+  }));
 }
 
 export async function generateMetadata({
@@ -33,18 +36,17 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const post = await resolvePost(slug);
+  const post = await getPost(slug);
+
   if (!post) {
-    return { title: "Article Not Found | PropFlowy" };
+    return {
+      title: "Article Not Found | PropFlowy",
+    };
   }
+
   return {
     title: `${post.title} | PropFlowy`,
     description: post.excerpt,
-    openGraph: {
-      title: post.title,
-      description: post.excerpt,
-      type: "article",
-    },
   };
 }
 
@@ -54,130 +56,107 @@ export default async function BlogPostPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const post = await resolvePost(slug);
+  const post = await getPost(slug);
 
-  if (!post) return notFound();
+  if (!post) {
+    notFound();
+  }
+
+  const paragraphs = (post.content || post.excerpt)
+    .split(/\n\n+/)
+    .map((p) => p.trim())
+    .filter(Boolean);
 
   return (
-    <div className="w-full bg-black text-white">
-      {/* ═══ FULL-BLEED ARTICLE HERO ═══ */}
-      <section className="relative min-h-[75vh] w-full flex items-end overflow-hidden bg-black">
-        {post.cover_image && (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={post.cover_image}
-            alt={post.title}
-            className="absolute inset-0 w-full h-full object-cover object-center grayscale contrast-125 opacity-55"
-          />
-        )}
+    <article className="min-h-screen bg-black text-white">
+      {/* Full-Bleed Dark Cover Hero */}
+      <header className="relative min-h-[58vh] flex items-end pt-36 pb-14 overflow-hidden border-b border-white/15">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={post.cover_image || "/images/ai-ml-skyline.jpg"}
+          alt={post.title}
+          className="absolute inset-0 w-full h-full object-cover opacity-35"
+        />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-black via-black/55 to-black/30"
+          className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/55 to-black"
         />
 
-        <div className="relative z-10 w-full max-w-4xl mx-auto px-6 pb-16 pt-36 space-y-5">
+        <div className="relative z-10 max-w-4xl mx-auto px-6 md:px-10 w-full">
           <Link
             href="/blog"
-            className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.18em] text-white/75 hover:text-white transition-colors"
+            className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.22em] text-zinc-400 hover:text-white transition-colors mb-8"
           >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            <span>All Insights</span>
+            <ArrowLeft className="w-3.5 h-3.5" /> ALL FIELD INSIGHTS
           </Link>
 
-          <div className="flex flex-wrap items-center gap-5 text-xs font-mono uppercase tracking-wider text-white/75">
-            <span className="flex items-center gap-1.5">
-              <CalendarDays className="h-3.5 w-3.5" />
+          <div className="flex flex-wrap items-center gap-4 font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-400 mb-4">
+            <span>{post.tags || "Operations"}</span>
+            <span>·</span>
+            <span>
               {new Date(post.published_at).toLocaleDateString("en-US", {
                 month: "short",
                 day: "numeric",
                 year: "numeric",
               })}
             </span>
-            <span className="flex items-center gap-1.5">
-              <Clock className="h-3.5 w-3.5" />
-              {post.read_time || "5 min read"}
-            </span>
+            {post.read_time && (
+              <>
+                <span>·</span>
+                <span className="inline-flex items-center gap-1">
+                  <Clock className="w-3 h-3" /> {post.read_time}
+                </span>
+              </>
+            )}
           </div>
 
-          <h1 className="font-heading text-3xl sm:text-5xl lg:text-6xl font-bold uppercase tracking-tight text-white leading-[0.98]">
+          <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-bold uppercase tracking-[0.02em] leading-[0.98] text-white">
             {post.title}
           </h1>
-        </div>
-      </section>
 
-      {/* ═══ CLEAN EDITORIAL PROSE ═══ */}
-      <div className="max-w-3xl mx-auto px-6 py-20 space-y-12">
-        <p className="text-lg text-neutral-300 leading-relaxed border-b border-white/15 pb-8">
-          {post.excerpt}
-        </p>
-
-        <article className="space-y-6 text-neutral-300 text-base leading-relaxed">
-          {post.content
-            .trim()
-            .split("\n")
-            .filter((line) => line.trim().length > 0)
-            .map((paragraph, i) =>
-              paragraph.trim().startsWith("#") ? (
-                <h2
-                  key={i}
-                  className="font-heading text-2xl sm:text-3xl font-bold uppercase tracking-tight text-white pt-6 pb-2"
-                >
-                  {paragraph.replace(/^#+\s*/, "")}
-                </h2>
-              ) : (
-                <p key={i} className="text-neutral-300 leading-relaxed">
-                  {paragraph}
-                </p>
-              )
-            )}
-        </article>
-
-        <div className="border-y border-white/15 py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="flex items-center gap-3.5">
-            <div className="h-10 w-10 bg-white text-black flex items-center justify-center font-bold">
-              <User className="h-5 w-5" />
-            </div>
-            <div>
-              <div className="text-sm font-bold uppercase tracking-wider text-white">
-                {post.author || "Shishir Rahman"}
-              </div>
-              <div className="text-xs font-mono text-neutral-400">
-                Founder, PropFlowy &bull; Global Real Estate AI
-              </div>
-            </div>
-          </div>
-
-          <div className="flex flex-wrap gap-2">
-            {post.tags?.split(",").map((tag, i) => (
-              <span
-                key={i}
-                className="inline-flex items-center gap-1 text-[10px] font-mono uppercase tracking-wider px-3 py-1 border border-white/15 text-neutral-400"
-              >
-                <Tag className="h-3 w-3" />
-                {tag.trim()}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        <div className="pt-4 text-center space-y-6">
-          <p className="font-mono text-xs uppercase tracking-[0.18em] text-neutral-400">
-            {post.related_tool_cta || "See how fast AI automation stops lead leaks."}
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-zinc-400 mt-6">
+            {post.author || "Shishir Rahman"} · Founder, PropFlowy • Global Real Estate AI
           </p>
-          <div className="flex flex-wrap justify-center gap-4">
-            <Link href="/tools" className="spacex-btn">
-              <span>Try Free Calculators</span>
-            </Link>
-            <Link
-              href="/book"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-white text-black px-7 py-3.5 text-xs font-bold uppercase tracking-[0.16em] hover:bg-neutral-200 transition-colors"
-            >
-              <span>Book Business Audit</span>
-              <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
+        </div>
+      </header>
+
+      {/* Editorial Body */}
+      <div className="py-16 md:py-24 px-6 md:px-10">
+        <div className="max-w-4xl mx-auto space-y-6 text-zinc-300 text-base md:text-lg leading-relaxed">
+          {paragraphs.map((block, index) => {
+            if (block.startsWith("# ")) {
+              const [headingLine, ...rest] = block.split("\n");
+              return (
+                <div key={index} className="pt-4 space-y-3">
+                  <h2 className="font-display text-2xl md:text-3xl font-bold uppercase tracking-[0.02em] text-white">
+                    {headingLine.replace(/^#\s+/, "")}
+                  </h2>
+                  {rest.length > 0 && <p>{rest.join(" ")}</p>}
+                </div>
+              );
+            }
+            return <p key={index}>{block}</p>;
+          })}
+        </div>
+
+        <div className="max-w-4xl mx-auto mt-16 border-t border-white/15 pt-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
+          <div>
+            <div className="font-mono text-[10px] uppercase tracking-[0.24em] text-zinc-500 mb-2">
+              READY TO APPLY THIS IN YOUR OPERATION?
+            </div>
+            <h2 className="font-display text-2xl md:text-3xl font-bold uppercase text-white">
+              REQUEST A REAL ESTATE SYSTEMS AUDIT
+            </h2>
           </div>
+
+          <Link
+            href="/book"
+            className="spacex-btn inline-flex items-center justify-center gap-3 px-7 py-3.5 text-xs uppercase tracking-[0.2em] shrink-0"
+          >
+            BOOK AUDIT <ArrowRight className="w-4 h-4" />
+          </Link>
         </div>
       </div>
-    </div>
+    </article>
   );
 }

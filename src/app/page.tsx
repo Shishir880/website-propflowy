@@ -1,182 +1,185 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
+const AI_VIDEO_SERVICES = [
+  {
+    code: "SERVICE 01 · LEAD CAPTURE",
+    title: "60-SECOND WHATSAPP & PORTAL AI",
+    description:
+      "We deploy 24/7 AI responders across WhatsApp, website chat, and property portals—replying to every buyer inquiry in under 60 seconds with verified listing pricing, floor plans, and availability.",
+    video: "/videos/ai-automation.mp4",
+    ctaLabel: "BOOK BUSINESS AUDIT",
+    ctaHref: "/book",
+  },
+  {
+    code: "SERVICE 02 · QUALIFICATION & CRM",
+    title: "BUYER SCREENING, CALENDAR & CRM SYNC",
+    description:
+      "Our system qualifies buyer budget, cash vs. mortgage readiness, and move-in timeline automatically, books confirmed tours onto advisor calendars, and syncs clean deal briefs into HubSpot, Salesforce, Follow Up Boss, or GoHighLevel.",
+    video: "/videos/ml-dl-neural.mp4",
+    ctaLabel: "REQUEST AUDIT",
+    ctaHref: "/book",
+  },
+  {
+    code: "SERVICE 03 · SCALE & COST SAVINGS",
+    title: "PIPELINE REVIVAL & DEVELOPER CONCIERGE",
+    description:
+      "We reactivate 30-to-180-day dormant CRM leads automatically and automate multi-project off-plan inquiries across time zones—cutting manual admin payroll without extra hires.",
+    video: "/videos/drone-city-aerial.mp4",
+    ctaLabel: "START WITH AUDIT",
+    ctaHref: "/book",
+  },
+];
+
+const AUDIT_FLOW = [
+  {
+    step: "01",
+    title: "BUSINESS AUDIT",
+    text: "We review your inquiry response speed, CRM leaks, and manual workload to find exact cost savings and missed commissions.",
+  },
+  {
+    step: "02",
+    title: "AI SYSTEM BUILD",
+    text: "We recommend and engineer only high-ROI automations inside your existing tools—starting with a $149 48-hour live pilot.",
+  },
+  {
+    step: "03",
+    title: "LIVE DEPLOYMENT",
+    text: "Full production launch with human fallback escalation, team handover, and 30-day optimization support.",
+  },
+];
+
 export default function HomePage() {
   return (
-    <div className="w-full bg-black text-white">
-      {/* ═══ CHAPTER 1: FULL-BLEED VIDEO HERO ═══ */}
-      <section className="relative min-h-[92vh] w-full flex items-end overflow-hidden bg-black">
-        <video
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="auto"
-          className="absolute inset-0 w-full h-full object-cover opacity-75"
-        >
-          <source src="/bg-3d.mp4" type="video/mp4" />
-        </video>
-
+    <div className="w-full text-white">
+      {/* ═══ HERO: FULL-VIEWPORT 3D SCROLL VIDEO (CLEAN, ZERO LINES) ═══ */}
+      <section className="relative min-h-screen w-full flex items-end overflow-hidden">
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-black/30"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black via-black/40 to-black/20"
         />
 
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-10 pb-16 md:pb-20 pt-32">
-          <div className="max-w-3xl space-y-4">
-            <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-white/80">
-              PropFlowy &middot; Global Real Estate AI Systems
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-12 pb-20 md:pb-24 pt-36">
+          <div className="max-w-3xl space-y-5">
+            <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-zinc-400">
+              PROPFLOWY · REAL ESTATE AI AUTOMATION
             </p>
 
-            <h1 className="font-heading text-4xl sm:text-6xl lg:text-[4.4rem] font-bold uppercase tracking-tight leading-[0.94] text-white">
-              Real Estate Business Transformation Through AI &amp; Intelligent Systems
+            <h1 className="font-heading text-5xl sm:text-7xl lg:text-[5.25rem] font-bold uppercase tracking-[-0.02em] leading-[0.9] text-white">
+              AI SYSTEMS FOR REAL ESTATE
             </h1>
 
-            <p className="font-sans text-xs sm:text-sm uppercase tracking-[0.16em] text-white/80 pt-1">
-              Revenue Growth &middot; Cost Optimization &middot; Operational Excellence
+            <p className="text-sm sm:text-base text-zinc-300 max-w-xl leading-relaxed">
+              We audit your brokerage, agency, or development workflow first—then automate lead response, buyer qualification, viewing scheduling, and CRM operations.
             </p>
 
-            <div className="pt-4">
+            <div className="pt-4 flex flex-wrap items-center gap-5">
               <Link href="/book" className="spacex-btn">
-                <span>Book Audit</span>
-                <ArrowRight className="h-3.5 w-3.5" />
+                <span>BOOK BUSINESS AUDIT</span>
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+              <Link
+                href="/future"
+                className="inline-flex items-center gap-2.5 px-7 py-3.5 text-xs font-bold uppercase tracking-[0.16em] text-zinc-300 hover:text-white transition-colors"
+              >
+                <span>FUTURE DRONE &amp; ML LAB</span>
+                <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ═══ CHAPTER 2: FULL-BLEED IMAGE — INSTANT INQUIRY AI ═══ */}
-      <section className="relative min-h-[82vh] w-full flex items-end overflow-hidden bg-black">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/images/ai-ml-skyline.jpg"
-          alt="Modern waterfront luxury skyline at night"
-          className="absolute inset-0 w-full h-full object-cover object-center opacity-85"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-black via-black/35 to-black/20"
-        />
+      {/* ═══ FULL-BLEED VIDEO SERVICE EXPLAINERS (NO BORDERS, NO LINES) ═══ */}
+      <div id="services" className="scroll-mt-16">
+        {AI_VIDEO_SERVICES.map((svc) => (
+          <section
+            key={svc.code}
+            className="relative min-h-[88vh] w-full flex items-end overflow-hidden bg-black"
+          >
+            <video
+              autoPlay
+              loop
+              muted
+              playsInline
+              className="absolute inset-0 h-full w-full object-cover grayscale contrast-125 brightness-75"
+            >
+              <source src={svc.video} type="video/mp4" />
+            </video>
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black via-black/45 to-black/25"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/80 via-black/25 to-transparent"
+            />
 
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-10 pb-16 md:pb-20">
-          <div className="max-w-xl space-y-4">
-            <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-white/75">
-              60-Second Response &middot; WhatsApp &amp; Portals
+            <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-12 pb-20 md:pb-24 pt-32">
+              <div className="max-w-2xl space-y-5">
+                <p className="font-mono text-[11px] uppercase tracking-[0.26em] text-zinc-300">
+                  {svc.code}
+                </p>
+
+                <h2 className="font-heading text-3xl sm:text-5xl lg:text-6xl font-bold uppercase tracking-[-0.02em] leading-[0.95] text-white">
+                  {svc.title}
+                </h2>
+
+                <p className="text-sm sm:text-base text-zinc-200 leading-relaxed max-w-xl">
+                  {svc.description}
+                </p>
+
+                <div className="pt-3">
+                  <Link href={svc.ctaHref} className="spacex-btn">
+                    <span>{svc.ctaLabel}</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </section>
+        ))}
+      </div>
+
+      {/* ═══ CLEAN AUDIT-FIRST PROCESS (ZERO LINES, ZERO CARDS) ═══ */}
+      <section className="bg-black py-28 md:py-36 px-6 md:px-12">
+        <div className="max-w-7xl mx-auto">
+          <div className="max-w-2xl mb-16 space-y-3">
+            <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-zinc-500">
+              HOW WE WORK · FIXED-SCOPE FROM $149
             </p>
-
-            <h2 className="font-heading text-4xl sm:text-6xl font-bold uppercase tracking-tight leading-[0.95] text-white">
-              Autonomous Buyer Qualification
+            <h2 className="font-heading text-3xl sm:text-5xl font-bold uppercase tracking-[-0.02em] leading-[0.96] text-white">
+              AUDIT FIRST. AUTOMATE SECOND.
             </h2>
-
-            <p className="text-sm sm:text-base text-white/85 leading-relaxed">
-              Replies in under 60 seconds, screens buyer budget and timeline, and
-              books confirmed property viewings straight onto your calendar.
-            </p>
-
-            <div className="pt-3">
-              <Link href="/book" className="spacex-btn">
-                <span>Book Audit</span>
-                <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
-            </div>
           </div>
-        </div>
-      </section>
 
-      {/* ═══ CHAPTER 3: FULL-BLEED ARCHITECTURAL IMAGE — OPERATIONS ═══ */}
-      <section className="relative min-h-[82vh] w-full flex items-end overflow-hidden bg-black">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="https://images.unsplash.com/photo-1486406146926-c627a92fb1ab?q=80&w=1800&auto=format&fit=crop"
-          alt="Modern glass high-rise architecture"
-          className="absolute inset-0 w-full h-full object-cover object-center grayscale contrast-125 brightness-[0.55]"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-black/25"
-        />
-
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-10 pb-16 md:pb-20">
-          <div className="max-w-xl space-y-4">
-            <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-white/75">
-              CRM Sync &amp; Cost Optimization
-            </p>
-
-            <h2 className="font-heading text-4xl sm:text-6xl font-bold uppercase tracking-tight leading-[0.95] text-white">
-              Eliminate Manual Intake &amp; Admin Waste
-            </h2>
-
-            <p className="text-sm sm:text-base text-white/85 leading-relaxed">
-              Replaces manual spreadsheets and repetitive brochure replies across
-              HubSpot, GoHighLevel, Salesforce, Follow Up Boss, and Pipedrive—24/7.
-            </p>
-
-            <div className="pt-3">
-              <Link href="/tools" className="spacex-btn">
-                <span>Free ROI Tools</span>
-                <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
-            </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+            {AUDIT_FLOW.map((item) => (
+              <div key={item.step} className="space-y-3">
+                <div className="font-mono text-xs uppercase tracking-[0.24em] text-zinc-500">
+                  {item.step}
+                </div>
+                <h3 className="font-heading text-2xl sm:text-3xl font-bold uppercase tracking-[-0.01em] text-white">
+                  {item.title}
+                </h3>
+                <p className="text-sm sm:text-base text-zinc-300 leading-relaxed">
+                  {item.text}
+                </p>
+              </div>
+            ))}
           </div>
-        </div>
-      </section>
 
-      {/* ═══ CHAPTER 4: FULL-BLEED IMAGE — BROKERAGES & DEVELOPERS ═══ */}
-      <section className="relative min-h-[82vh] w-full flex items-end overflow-hidden bg-black">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1800&auto=format&fit=crop"
-          alt="Minimalist luxury real estate workspace"
-          className="absolute inset-0 w-full h-full object-cover object-center grayscale contrast-125 brightness-[0.5]"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-black via-black/45 to-black/30"
-        />
-
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-10 pb-16 md:pb-20">
-          <div className="max-w-xl space-y-4">
-            <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-white/75">
-              Fixed-Scope Deployment &middot; From $149
-            </p>
-
-            <h2 className="font-heading text-4xl sm:text-6xl font-bold uppercase tracking-tight leading-[0.95] text-white">
-              Built For Agents, Brokerages &amp; Developers
-            </h2>
-
-            <p className="text-sm sm:text-base text-white/85 leading-relaxed">
-              Begin with a 48-hour pipeline audit and first live AI responder.
-              Scale only when revenue impact and time savings are proven.
-            </p>
-
-            <div className="pt-3">
-              <Link href="/blog" className="spacex-btn">
-                <span>Read Insights</span>
-                <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ═══ CHAPTER 5: SPACEX VERTICAL DROP-LINE CLOSE ═══ */}
-      <section className="bg-black py-24 px-6 text-center border-t border-white/15">
-        <div className="max-w-2xl mx-auto space-y-7">
-          <div aria-hidden="true" className="h-16 w-px bg-white/30 mx-auto" />
-
-          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-neutral-400">
-            Shishir Rahman &middot; PropFlowy &middot; Global
-          </p>
-
-          <h2 className="font-heading text-3xl sm:text-5xl font-bold uppercase tracking-tight text-white leading-[1.02]">
-            Start With a 15-Minute Business Audit
-          </h2>
-
-          <div className="pt-2">
+          <div className="pt-14 flex flex-wrap items-center gap-6">
             <Link href="/book" className="spacex-btn">
-              <span>Book Audit</span>
-              <ArrowRight className="h-3.5 w-3.5" />
+              <span>BOOK BUSINESS AUDIT</span>
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+            <Link
+              href="/future"
+              className="inline-flex items-center gap-2.5 px-6 py-3.5 text-xs font-bold uppercase tracking-[0.16em] text-zinc-300 hover:text-white transition-colors"
+            >
+              <span>EXPLORE DRONE, ML &amp; DL TECH</span>
+              <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
         </div>

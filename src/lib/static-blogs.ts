@@ -21,8 +21,7 @@ export const STATIC_POSTS: Post[] = [
     read_time: "5 min read",
     excerpt:
       "When a buyer messages from a property portal or WhatsApp, they rarely wait 4 hours for an agent to finish a showing. Learn how instant pre-screening stops revenue leakage.",
-    cover_image:
-      "https://images.unsplash.com/photo-1486406146926-c627a92fb1ab?q=80&w=1600&auto=format&fit=crop",
+    cover_image: "/images/ai-ml-skyline.jpg",
     author: "Shishir Rahman",
     tags: "Speed-to-Lead, Agents, Brokerages",
     related_tool_cta: "Calculate how much slow replies cost your team with our Free Lost Commission Calculator.",
@@ -46,8 +45,7 @@ Once the prospect confirms they are ready, the system checks your availability a
     read_time: "5 min read",
     excerpt:
       "Senior advisors spend hours copying WhatsApp chats into spreadsheets and answering identical brochure questions. See how audit-first automation protects payroll and margins.",
-    cover_image:
-      "https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1600&auto=format&fit=crop",
+    cover_image: "/images/global-workspace.jpg",
     author: "Shishir Rahman",
     tags: "Cost Optimization, Brokerages, CRM",
     related_tool_cta: "Measure your monthly repetitive admin spend using the Free Admin Cost Waste Calculator.",
@@ -68,8 +66,7 @@ Automated systems handle routine intake, brochure delivery, pre-screening, and C
     read_time: "4 min read",
     excerpt:
       "Stop filling agent calendars with unready window-shoppers. Use a 3-question WhatsApp qualification flow that filters serious buyers cleanly.",
-    cover_image:
-      "https://images.unsplash.com/photo-1560518883-ce09059eeffa?q=80&w=1600&auto=format&fit=crop",
+    cover_image: "/images/drone-inspection.jpg",
     author: "Shishir Rahman",
     tags: "WhatsApp, Lead Qualification, Agents",
     related_tool_cta: "Copy ready-to-use buyer templates inside our Free WhatsApp Script Maker.",
@@ -90,8 +87,7 @@ Each answer maps cleanly into structured CRM fields—tagged by budget tier, uni
     read_time: "4 min read",
     excerpt:
       "Most brokerages sit on thousands of past inquiries untouched after day three. Polite, personalized automated check-ins recover high-margin deals from existing data.",
-    cover_image:
-      "https://images.unsplash.com/photo-1460317442991-0ec209397118?q=80&w=1600&auto=format&fit=crop",
+    cover_image: "/images/vision-camera.jpg",
     author: "Shishir Rahman",
     tags: "Developers, Follow-Up, Revenue Growth",
     related_tool_cta: "Check how strong your follow-up pipeline is with the Free Automation Readiness Audit.",

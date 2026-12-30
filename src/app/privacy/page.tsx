@@ -1,82 +1,69 @@
-import Link from "next/link";
-import { ArrowLeft, ShieldCheck } from "lucide-react";
+export default function PrivacyPolicyPage() {
+  const year = new Date().getFullYear();
 
-export default function PrivacyPage() {
   return (
-    <div className="bg-black text-white min-h-screen">
-      {/* SpaceX Editorial Hero Header */}
-      <section className="border-b border-white/15 pt-36 pb-14 px-6 sm:px-10">
-        <div className="max-w-4xl mx-auto space-y-5">
-          <Link
-            href="/"
-            className="inline-flex items-center font-mono text-[11px] uppercase tracking-[0.2em] text-neutral-400 hover:text-white transition-colors"
-          >
-            <ArrowLeft className="h-3.5 w-3.5 mr-2" /> Back to Home
-          </Link>
-          <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.22em] text-neutral-400">
-            <ShieldCheck className="h-4 w-4 text-white" />
-            <span>PropFlowy · Data Governance</span>
+    <div className="min-h-screen bg-black text-white">
+      <section className="border-b border-white/15 pt-36 pb-14 px-6 md:px-10">
+        <div className="max-w-4xl mx-auto">
+          <div className="font-mono text-[11px] uppercase tracking-[0.26em] text-zinc-500 mb-3">
+            LEGAL &amp; DATA GOVERNANCE · PROPFLOWY
           </div>
-          <h1 className="font-heading text-4xl sm:text-6xl font-bold uppercase tracking-tight text-white leading-[0.95]">
-            Privacy Policy
+          <h1 className="font-display text-5xl sm:text-6xl font-bold uppercase tracking-[0.02em] leading-[0.95] text-white">
+            PRIVACY POLICY
           </h1>
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-zinc-500 mt-4">
+            EFFECTIVE DATE: 2026 · GLOBAL OPERATIONS
+          </p>
         </div>
       </section>
 
-      {/* Open Hairline Prose */}
-      <section className="max-w-4xl mx-auto px-6 sm:px-10 py-14 sm:py-20 divide-y divide-white/15">
-        <div className="pb-10 space-y-3">
-          <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-neutral-500">
-            01 · Infrastructure
+      <section className="py-16 px-6 md:px-10">
+        <div className="max-w-4xl mx-auto divide-y divide-white/15 text-sm text-zinc-300 leading-relaxed">
+          <div className="py-8">
+            <h2 className="font-display text-2xl font-bold uppercase tracking-[0.02em] text-white mb-3">
+              01 · INFORMATION WE COLLECT
+            </h2>
+            <p>
+              When you submit a Real Estate Business Audit request, interact with our diagnostic tools, or message our AI assistant, we collect the contact and operational details you voluntarily provide—including your name, email, phone/WhatsApp number, business role, and monthly inquiry volume.
+            </p>
           </div>
-          <h2 className="font-heading text-2xl font-bold uppercase tracking-tight text-white">
-            Data Architecture &amp; Isolated Keys
-          </h2>
-          <p className="text-sm sm:text-base text-neutral-300 leading-relaxed max-w-2xl">
-            PropFlowy builds lead intake workflows with isolated API keys and
-            encrypted transport (TLS). Lead details captured through your
-            WhatsApp, web chat, or email workflows are routed directly to your
-            authorized CRM and calendar endpoints.
-          </p>
-        </div>
 
-        <div className="py-10 space-y-3">
-          <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-neutral-500">
-            02 · Model Governance
+          <div className="py-8">
+            <h2 className="font-display text-2xl font-bold uppercase tracking-[0.02em] text-white mb-3">
+              02 · HOW WE USE YOUR DATA
+            </h2>
+            <p>
+              Information collected is used strictly to prepare your workflow audit, model operational ROI, configure requested automation deployments, and communicate directly with you. We never sell, rent, or broker client contact lists or CRM lead data to third parties.
+            </p>
           </div>
-          <h2 className="font-heading text-2xl font-bold uppercase tracking-tight text-white">
-            AI Model &amp; Knowledge Isolation
-          </h2>
-          <p className="text-sm sm:text-base text-neutral-300 leading-relaxed max-w-2xl">
-            Your approved business knowledge base and prospect conversations are
-            isolated to your environment and are never shared across clients or
-            used to train public foundation models.
-          </p>
-        </div>
 
-        <div className="py-10 space-y-3">
-          <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-neutral-500">
-            03 · Lifecycle Control
+          <div className="py-8">
+            <h2 className="font-display text-2xl font-bold uppercase tracking-[0.02em] text-white mb-3">
+              03 · CLIENT CRM &amp; AI SECURITY
+            </h2>
+            <p>
+              Audit engagements and deployed AI workflows connect directly to your own CRM, messaging accounts, and cloud infrastructure under scoped API permissions. Your proprietary client database remains under your legal ownership at all times.
+            </p>
           </div>
-          <h2 className="font-heading text-2xl font-bold uppercase tracking-tight text-white">
-            Retention &amp; Deletion
-          </h2>
-          <p className="text-sm sm:text-base text-neutral-300 leading-relaxed max-w-2xl">
-            Transient staging logs are retained only as needed for debugging and
-            reliability monitoring during your support window. You may request
-            export or deletion of your workflow data at any time via{" "}
-            <a
-              href="mailto:info@propflowy.com"
-              className="text-white font-semibold underline underline-offset-4 hover:text-neutral-300"
-            >
-              info@propflowy.com
-            </a>
-            .
-          </p>
-        </div>
 
-        <div className="pt-8 font-mono text-xs uppercase tracking-[0.16em] text-neutral-500">
-          Last Updated: December 2026 &middot; Contact: info@propflowy.com
+          <div className="py-8">
+            <h2 className="font-display text-2xl font-bold uppercase tracking-[0.02em] text-white mb-3">
+              04 · CONTACT &amp; DELETION REQUESTS
+            </h2>
+            <p>
+              To request export, modification, or permanent deletion of your submitted contact records, email{" "}
+              <a
+                href="mailto:info@propflowy.com"
+                className="text-white underline underline-offset-4 hover:text-zinc-300"
+              >
+                info@propflowy.com
+              </a>
+              .
+            </p>
+            <p className="font-mono text-xs uppercase tracking-[0.18em] text-zinc-600 mt-8">
+              © {year} PropFlowy · Global Real Estate AI Systems. All rights reserved.
+            </p>
+          </div>
         </div>
       </section>
     </div>

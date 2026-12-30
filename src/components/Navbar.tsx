@@ -7,8 +7,9 @@ import { Menu, X } from "lucide-react";
 
 const NAV_LINKS = [
   { label: "Home", href: "/" },
-  { label: "Free Tools", href: "/tools" },
-  { label: "Blog", href: "/blog" },
+  { label: "AI Services", href: "/#services" },
+  { label: "Future Tech", href: "/future" },
+  { label: "Insights", href: "/blog" },
   { label: "Audit", href: "/book" },
 ];
 
@@ -28,8 +29,8 @@ export default function Navbar() {
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "bg-black/90 backdrop-blur-xl border-b border-white/10"
-          : "bg-gradient-to-b from-black/75 via-black/30 to-transparent"
+          ? "bg-black/90 backdrop-blur-xl border-b border-white/15"
+          : "bg-gradient-to-b from-black/80 via-black/35 to-transparent"
       }`}
     >
       <div className="max-w-7xl mx-auto px-6 md:px-10 h-20 flex items-center justify-between gap-6">
@@ -44,7 +45,7 @@ export default function Navbar() {
           </span>
         </Link>
 
-        {/* Center: Uppercase Tracked 4-Page Navigation */}
+        {/* Center: Uppercase Tracked Navigation */}
         <nav
           aria-label="Primary"
           className="hidden lg:flex items-center gap-9 text-[11px] font-bold uppercase tracking-[0.18em]"
@@ -53,7 +54,9 @@ export default function Navbar() {
             const active =
               item.href === "/"
                 ? pathname === "/"
-                : pathname.startsWith(item.href);
+                : item.href.startsWith("/#")
+                  ? false
+                  : pathname.startsWith(item.href);
             return (
               <Link
                 key={item.href}
@@ -68,11 +71,11 @@ export default function Navbar() {
           })}
         </nav>
 
-        {/* Right: Minimalist Ghost Action */}
+        {/* Right: SpaceX Sharp Rectangular CTA */}
         <div className="hidden lg:flex items-center gap-4 shrink-0">
           <Link
             href="/book"
-            className="text-[11px] font-bold uppercase tracking-[0.16em] text-white border border-white/60 hover:bg-white hover:text-black px-5 py-2.5 rounded-full transition-all duration-200 whitespace-nowrap"
+            className="text-[11px] font-bold uppercase tracking-[0.16em] text-white border border-white/75 hover:bg-white hover:text-black px-5 py-2.5 transition-all duration-200 whitespace-nowrap"
           >
             Book Audit
           </Link>
@@ -90,10 +93,13 @@ export default function Navbar() {
         </button>
       </div>
 
-      {/* Fullscreen/Drawer Mobile Menu */}
+      {/* Mobile Menu */}
       {isOpen && (
         <div className="lg:hidden border-t border-white/15 bg-black/95 backdrop-blur-2xl px-6 py-8 space-y-5">
-          <nav aria-label="Mobile" className="flex flex-col divide-y divide-white/10">
+          <nav
+            aria-label="Mobile"
+            className="flex flex-col divide-y divide-white/10"
+          >
             {NAV_LINKS.map((item) => (
               <Link
                 key={item.href}

@@ -1,18 +1,29 @@
 "use client";
 
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import {
-  ArrowLeft,
-  ArrowRight,
-  CheckCircle2,
-  FileCheck2,
-  Loader2,
-  Lock,
-} from "lucide-react";
 import { useRouter } from "next/navigation";
+import { motion } from "framer-motion";
+import { Check, ArrowRight, Loader2, ArrowLeft } from "lucide-react";
+
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
+
+const AUDIT_BENEFITS = [
+  {
+    code: "01",
+    title: "Revenue & Speed-to-Lead Audit",
+    desc: "We benchmark your inquiry response latency and identify high-intent buyer deals lost to slow follow-up.",
+  },
+  {
+    code: "02",
+    title: "Cost & Overhead Automation Map",
+    desc: "Line-by-line review of repetitive admin, scheduling, listing prep, and CRM entry that AI agents can replace.",
+  },
+  {
+    code: "03",
+    title: "90-Day ROI Deployment Blueprint",
+    desc: "Exact architecture showing time saved, operational cost reduction, and payback before you invest.",
+  },
+];
 
 export default function BookPage() {
   const router = useRouter();
@@ -27,84 +38,59 @@ export default function BookPage() {
     leads: "",
   });
 
-  const handleNext = async () => {
-    if (formData.name && formData.phone) {
-      setStep(2);
+  const handleNext = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!formData.name || !formData.phone) return;
+    setStep(2);
 
-      const API_URL =
-        process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
-      try {
-        await fetch(`${API_URL}/leads`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            name: formData.name,
-            phone: formData.phone,
-            status: "partial",
-          }),
-        });
-
-        const sessionId = localStorage.getItem("propflowy_session_id");
-        if (sessionId) {
-          await fetch(`${API_URL}/analytics/event`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              session_id: sessionId,
-              event_type: "lead_step_1",
-              page_url: window.location.pathname,
-            }),
-          });
-        }
-      } catch {
-        // Ignore when local backend route is unavailable
-      }
+    try {
+      await fetch(`${API_URL}/leads`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: formData.name,
+          phone: formData.phone,
+          status: "partial",
+        }),
+      });
+      await fetch(`${API_URL}/analytics/event`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ event_type: "lead_step_1" }),
+      });
+    } catch {
+      // Offline / static fallback safety
     }
   };
-
-  const handleBack = () => setStep(1);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
 
     try {
-      const API_URL =
-        process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
+      await fetch(`${API_URL}/leads`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: formData.name,
+          phone: formData.phone,
+          email: formData.email,
+          service: "Real Estate Business Audit",
+          query: `Monthly Inquiries: ${formData.leads}`,
+          volume: formData.role,
+          crm: "Audit Requested",
+          status: "complete",
+        }),
+      });
 
-      const payload = {
-        name: formData.name,
-        email: formData.email,
-        phone: formData.phone,
-        service: "Real Estate Business Audit",
-        query: `Monthly Inquiries: ${formData.leads}`,
-        volume: formData.role,
-        crm: "Audit Requested",
-      };
+      await fetch(`${API_URL}/analytics/event`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ event_type: "lead_complete" }),
+      });
 
-      try {
-        await fetch(`${API_URL}/leads`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload),
-        });
-
-        const sessionId = localStorage.getItem("propflowy_session_id");
-        if (sessionId) {
-          await fetch(`${API_URL}/analytics/event`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              session_id: sessionId,
-              event_type: "lead_complete",
-              page_url: window.location.pathname,
-            }),
-          });
-        }
-      } catch {
-        // Proceed smoothly even if backend route is offline
-      }
-
+      router.push("/thank-you");
+    } catch {
       router.push("/thank-you");
     } finally {
       setIsLoading(false);
@@ -112,287 +98,258 @@ export default function BookPage() {
   };
 
   return (
-    <div className="bg-black text-white">
-      {/* Compact Full-bleed SpaceX Video Hero */}
-      <section className="relative min-h-[46vh] w-full flex items-end overflow-hidden bg-black border-b border-white/15">
+    <div className="min-h-screen bg-black text-white">
+      {/* Compact Video Hero Header */}
+      <section className="relative min-h-[46vh] flex items-end pt-32 pb-12 overflow-hidden border-b border-white/15">
         <video
           autoPlay
           loop
           muted
           playsInline
-          className="absolute inset-0 w-full h-full object-cover opacity-55"
+          className="absolute inset-0 w-full h-full object-cover grayscale contrast-125 opacity-50"
         >
           <source src="/bg-3d.mp4" type="video/mp4" />
         </video>
         <div
-          className="absolute inset-0 bg-gradient-to-t from-black via-black/55 to-black/60"
           aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-b from-black/75 via-black/45 to-black"
         />
 
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-10 pt-36 pb-14">
-          <div className="max-w-3xl space-y-4">
-            <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-neutral-300">
-              PropFlowy &middot; Global Real Estate AI Systems
-            </div>
-            <h1 className="font-heading text-4xl sm:text-6xl lg:text-7xl font-bold uppercase tracking-tight text-white leading-[0.94]">
-              Book Your 15-Min Business Audit.
-            </h1>
-            <p className="text-base sm:text-lg text-neutral-300 leading-relaxed max-w-2xl">
-              Tell us about your real estate pipeline. We pinpoint manual
-              bottlenecks, quantify response leakage, and map your fixed-scope
-              real estate AI automation rollout.
-            </p>
+        <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-10 w-full">
+          <div className="font-mono text-[11px] uppercase tracking-[0.26em] text-zinc-400 mb-3">
+            BUSINESS TRANSFORMATION AUDIT · GLOBAL REAL ESTATE
           </div>
+          <h1 className="font-display text-5xl sm:text-6xl md:text-7xl font-bold uppercase tracking-[0.02em] leading-[0.95] text-white max-w-4xl">
+            AUDIT YOUR REAL ESTATE WORKFLOWS.
+          </h1>
+          <p className="text-zinc-300 text-base md:text-lg max-w-2xl mt-4 leading-relaxed">
+            Built for agents, brokerages, and property developers worldwide. Discover where AI cuts operational cost and captures faster revenue before you build.
+          </p>
         </div>
       </section>
 
-      {/* Open Two-Column Booking Stage */}
-      <div className="w-full max-w-7xl mx-auto flex flex-col lg:flex-row gap-12 lg:gap-20 px-6 sm:px-10 py-16 sm:py-24 items-start">
-        {/* Left Context — Open SpaceX Hairline List */}
-        <div className="flex-1 lg:sticky lg:top-28 max-w-xl">
-          <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-neutral-400 pb-4 border-b border-white/15">
-            What Your Audit Covers
-          </div>
-
-          <div className="divide-y divide-white/15 border-b border-white/15">
-            <div className="py-6 flex items-start gap-4">
-              <CheckCircle2 className="h-5 w-5 text-white shrink-0 mt-0.5" />
-              <div>
-                <h2 className="font-heading text-lg font-bold uppercase tracking-tight text-white mb-1">
-                  Cost &amp; Bottleneck Identification
-                </h2>
-                <p className="text-sm text-neutral-400 leading-relaxed">
-                  Pinpoint where manual follow-ups, admin tasks, and slow
-                  replies are costing your brokerage time and commission.
-                </p>
+      {/* Hairline Main Split */}
+      <section className="py-16 md:py-24 px-6 md:px-10">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          {/* Left: Audit Breakdown */}
+          <div className="lg:col-span-6 space-y-8">
+            <div>
+              <div className="font-mono text-[11px] uppercase tracking-[0.24em] text-zinc-500 mb-2">
+                WHAT HAPPENS IN YOUR 30-MINUTE SESSION
               </div>
+              <h2 className="font-display text-3xl md:text-4xl font-bold uppercase tracking-[0.02em] text-white">
+                ZERO-HYPE OPERATIONAL DIAGNOSTIC
+              </h2>
             </div>
 
-            <div className="py-6 flex items-start gap-4">
-              <FileCheck2 className="h-5 w-5 text-white shrink-0 mt-0.5" />
-              <div>
-                <h2 className="font-heading text-lg font-bold uppercase tracking-tight text-white mb-1">
-                  AI Automation First Roadmap
-                </h2>
-                <p className="text-sm text-neutral-400 leading-relaxed">
-                  Clear recommendations on which WhatsApp, portal, and CRM
-                  workflows to automate first under fixed milestones and a
-                  30-day bug-fix window.
-                </p>
-              </div>
-            </div>
-
-            <div className="py-6 flex items-start gap-4">
-              <Lock className="h-5 w-5 text-white shrink-0 mt-0.5" />
-              <div>
-                <h2 className="font-heading text-lg font-bold uppercase tracking-tight text-white mb-1">
-                  Strict Confidentiality &amp; Ethical Standards
-                </h2>
-                <p className="text-sm text-neutral-400 leading-relaxed">
-                  Isolated credentials, honest AI identity disclosure, and
-                  strict client data privacy across international real estate portfolios.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Right Form */}
-        <div className="w-full lg:w-[480px] shrink-0">
-          <div className="border-t-2 border-white bg-white/[0.02] border-x border-b border-white/15 p-6 sm:p-9">
-            <div className="flex gap-2 mb-7 items-center">
-              <div className="h-0.5 flex-1 bg-white" />
-              <div
-                className={`h-0.5 flex-1 transition-colors ${
-                  step === 2 ? "bg-white" : "bg-white/20"
-                }`}
-              />
-            </div>
-
-            <form
-              onSubmit={
-                step === 1
-                  ? (e) => {
-                      e.preventDefault();
-                      handleNext();
-                    }
-                  : handleSubmit
-              }
-              className="flex flex-col gap-5"
-            >
-              {step === 1 && (
-                <div className="flex flex-col gap-5">
+            <div className="border-t border-white/15 divide-y divide-white/15">
+              {AUDIT_BENEFITS.map((item) => (
+                <div key={item.code} className="py-6 flex gap-5">
+                  <div className="font-mono text-xs uppercase tracking-[0.2em] text-zinc-500 pt-1">
+                    {item.code}
+                  </div>
                   <div>
-                    <h2 className="font-heading text-2xl font-bold uppercase tracking-tight text-white mb-1">
-                      Contact Details
-                    </h2>
-                    <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-neutral-400">
-                      Step 1 of 2 · Who should we prepare the audit notes for?
+                    <h3 className="font-display text-xl font-bold uppercase tracking-[0.02em] text-white mb-1.5">
+                      {item.title}
+                    </h3>
+                    <p className="text-sm text-zinc-400 leading-relaxed">
+                      {item.desc}
                     </p>
                   </div>
+                </div>
+              ))}
+            </div>
 
-                  <div className="grid gap-2">
-                    <Label className="font-mono text-[11px] uppercase tracking-[0.14em] text-neutral-300">
-                      Full Name
-                    </Label>
-                    <Input
+            <div className="border border-white/15 p-5 bg-white/[0.02]">
+              <div className="font-mono text-[10px] uppercase tracking-[0.24em] text-zinc-400 mb-2">
+                COMPATIBLE GLOBAL STACKS
+              </div>
+              <p className="text-xs text-zinc-400 leading-relaxed">
+                Integrates cleanly with HubSpot, Salesforce, Follow Up Boss, GoHighLevel, Pipedrive, WhatsApp Cloud API, and custom property ERPs.
+              </p>
+            </div>
+          </div>
+
+          {/* Right: 2-Step SpaceX Audit Form */}
+          <div className="lg:col-span-6">
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4 }}
+              className="border-t-2 border-white border-x border-b border-white/15 bg-black/85 backdrop-blur-sm p-8 md:p-10"
+            >
+              <div className="flex items-center justify-between border-b border-white/15 pb-5 mb-8">
+                <div>
+                  <div className="font-mono text-[10px] uppercase tracking-[0.24em] text-zinc-500">
+                    STEP 0{step} / 02
+                  </div>
+                  <h3 className="font-display text-2xl md:text-3xl font-bold uppercase tracking-[0.02em] text-white mt-1">
+                    {step === 1 ? "CONTACT DETAILS" : "BUSINESS PROFILE"}
+                  </h3>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span
+                    className={`h-2 w-8 transition-colors ${
+                      step >= 1 ? "bg-white" : "bg-white/20"
+                    }`}
+                  />
+                  <span
+                    className={`h-2 w-8 transition-colors ${
+                      step >= 2 ? "bg-white" : "bg-white/20"
+                    }`}
+                  />
+                </div>
+              </div>
+
+              {step === 1 ? (
+                <form onSubmit={handleNext} className="space-y-6">
+                  <div>
+                    <label
+                      htmlFor="audit-name"
+                      className="block font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-400 mb-2"
+                    >
+                      FULL NAME *
+                    </label>
+                    <input
+                      id="audit-name"
+                      type="text"
+                      required
                       value={formData.name}
                       onChange={(e) =>
                         setFormData({ ...formData, name: e.target.value })
                       }
-                      className="bg-black border-white/25 h-11 px-3.5 rounded-none text-white placeholder:text-neutral-500 focus-visible:ring-1 focus-visible:ring-white"
-                      placeholder="Your name"
-                      required
+                      placeholder="Alex Mercer"
+                      className="w-full bg-black border border-white/25 px-4 py-3.5 text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-white transition-colors"
                     />
                   </div>
 
-                  <div className="grid gap-2">
-                    <Label className="font-mono text-[11px] uppercase tracking-[0.14em] text-neutral-300">
-                      Phone or WhatsApp Number
-                    </Label>
-                    <Input
+                  <div>
+                    <label
+                      htmlFor="audit-phone"
+                      className="block font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-400 mb-2"
+                    >
+                      WHATSAPP OR PHONE NUMBER *
+                    </label>
+                    <input
+                      id="audit-phone"
                       type="tel"
+                      required
                       value={formData.phone}
                       onChange={(e) =>
                         setFormData({ ...formData, phone: e.target.value })
                       }
-                      className="bg-black border-white/25 h-11 px-3.5 rounded-none text-white placeholder:text-neutral-500 focus-visible:ring-1 focus-visible:ring-white"
                       placeholder="+1 (555) 014-2890"
-                      required
+                      className="w-full bg-black border border-white/25 px-4 py-3.5 text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-white transition-colors"
                     />
                   </div>
 
-                  <Button
-                    type="button"
-                    onClick={handleNext}
-                    disabled={!formData.name || !formData.phone}
-                    className="spacex-btn w-full h-12 mt-2 justify-center"
-                  >
-                    <span>Continue</span>
-                    <ArrowRight className="ml-2 h-4 w-4" />
-                  </Button>
-                </div>
-              )}
-
-              {step === 2 && (
-                <div className="flex flex-col gap-5">
                   <div>
-                    <h2 className="font-heading text-2xl font-bold uppercase tracking-tight text-white mb-1">
-                      Business Profile
-                    </h2>
-                    <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-neutral-400">
-                      Step 2 of 2 · Helps us tailor your audit recommendations.
-                    </p>
-                  </div>
-
-                  <div className="grid gap-2">
-                    <Label className="font-mono text-[11px] uppercase tracking-[0.14em] text-neutral-300">
-                      Work Email
-                    </Label>
-                    <Input
+                    <label
+                      htmlFor="audit-email"
+                      className="block font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-400 mb-2"
+                    >
+                      WORK EMAIL
+                    </label>
+                    <input
+                      id="audit-email"
                       type="email"
                       value={formData.email}
                       onChange={(e) =>
                         setFormData({ ...formData, email: e.target.value })
                       }
-                      className="bg-black border-white/25 h-11 px-3.5 rounded-none text-white placeholder:text-neutral-500 focus-visible:ring-1 focus-visible:ring-white"
-                      placeholder="you@brokerage.com"
-                      required
+                      placeholder="alex@brokerage.com"
+                      className="w-full bg-black border border-white/25 px-4 py-3.5 text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-white transition-colors"
                     />
                   </div>
 
-                  <div className="grid gap-2">
-                    <Label className="font-mono text-[11px] uppercase tracking-[0.14em] text-neutral-300">
-                      Business Type
-                    </Label>
+                  <button
+                    type="submit"
+                    className="spacex-btn w-full inline-flex items-center justify-center gap-3 px-6 py-4 text-xs uppercase tracking-[0.2em]"
+                  >
+                    CONTINUE TO BUSINESS PROFILE <ArrowRight className="w-4 h-4" />
+                  </button>
+                </form>
+              ) : (
+                <form onSubmit={handleSubmit} className="space-y-6">
+                  <div>
+                    <label
+                      htmlFor="audit-role"
+                      className="block font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-400 mb-2"
+                    >
+                      BUSINESS TYPE *
+                    </label>
                     <select
+                      id="audit-role"
                       required
                       value={formData.role}
                       onChange={(e) =>
                         setFormData({ ...formData, role: e.target.value })
                       }
-                      className="flex h-11 w-full rounded-none border border-white/25 bg-black px-3.5 text-sm text-white focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white"
+                      className="w-full bg-black border border-white/25 px-4 py-3.5 text-sm text-white focus:outline-none focus:border-white transition-colors"
                     >
-                      <option value="" disabled className="bg-black text-neutral-500">
-                        Select business type...
-                      </option>
-                      <option value="Real Estate Agent" className="bg-black text-white">
-                        Solo Real Estate Agent / Advisor
-                      </option>
-                      <option value="Real Estate Brokerage" className="bg-black text-white">
-                        Real Estate Brokerage Team
-                      </option>
-                      <option value="Property Developer" className="bg-black text-white">
-                        Property Developer
-                      </option>
-                      <option value="Property Management" className="bg-black text-white">
-                        Property Management Firm
-                      </option>
+                      <option value="">Select your business model...</option>
+                      <option value="Real Estate Agent">Real Estate Agent</option>
+                      <option value="Real Estate Brokerage">Real Estate Brokerage</option>
+                      <option value="Property Developer">Property Developer</option>
+                      <option value="Property Management">Property Management</option>
                     </select>
                   </div>
 
-                  <div className="grid gap-2">
-                    <Label className="font-mono text-[11px] uppercase tracking-[0.14em] text-neutral-300">
-                      Monthly Property Inquiries
-                    </Label>
+                  <div>
+                    <label
+                      htmlFor="audit-leads"
+                      className="block font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-400 mb-2"
+                    >
+                      MONTHLY INQUIRIES / LEADS *
+                    </label>
                     <select
+                      id="audit-leads"
                       required
                       value={formData.leads}
                       onChange={(e) =>
                         setFormData({ ...formData, leads: e.target.value })
                       }
-                      className="flex h-11 w-full rounded-none border border-white/25 bg-black px-3.5 text-sm text-white focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white"
+                      className="w-full bg-black border border-white/25 px-4 py-3.5 text-sm text-white focus:outline-none focus:border-white transition-colors"
                     >
-                      <option value="" disabled className="bg-black text-neutral-500">
-                        Select inquiry volume...
-                      </option>
-                      <option value="0-50" className="bg-black text-white">
-                        0 – 50 Inquiries / month
-                      </option>
-                      <option value="51-200" className="bg-black text-white">
-                        51 – 200 Inquiries / month
-                      </option>
-                      <option value="200-1000" className="bg-black text-white">
-                        200 – 1,000 Inquiries / month
-                      </option>
-                      <option value="1000+" className="bg-black text-white">
-                        1,000+ Inquiries / month
-                      </option>
+                      <option value="">Select monthly inquiry volume...</option>
+                      <option value="0-50">0 – 50 inquiries / month</option>
+                      <option value="51-200">51 – 200 inquiries / month</option>
+                      <option value="200-1000">200 – 1,000 inquiries / month</option>
+                      <option value="1000+">1,000+ inquiries / month</option>
                     </select>
                   </div>
 
-                  <div className="flex gap-3 mt-2">
-                    <Button
+                  <div className="flex flex-col sm:flex-row gap-3 pt-2">
+                    <button
                       type="button"
-                      onClick={handleBack}
-                      variant="outline"
-                      className="h-12 w-12 shrink-0 rounded-full bg-transparent border-white/40 hover:bg-white/10 p-0"
-                      aria-label="Back to step 1"
+                      onClick={() => setStep(1)}
+                      className="inline-flex items-center justify-center gap-2 px-5 py-4 border border-white/25 text-xs font-semibold uppercase tracking-[0.2em] text-zinc-300 hover:border-white hover:text-white transition-colors"
                     >
-                      <ArrowLeft className="h-4 w-4 text-white" />
-                    </Button>
-                    <Button
+                      <ArrowLeft className="w-4 h-4" /> BACK
+                    </button>
+
+                    <button
                       type="submit"
                       disabled={isLoading}
-                      className="spacex-btn flex-1 h-12 justify-center"
+                      className="spacex-btn flex-1 inline-flex items-center justify-center gap-3 px-6 py-4 text-xs uppercase tracking-[0.2em] disabled:opacity-60"
                     >
                       {isLoading ? (
-                        <Loader2 className="h-4 w-4 animate-spin" />
+                        <>
+                          <Loader2 className="w-4 h-4 animate-spin" /> SCHEDULING...
+                        </>
                       ) : (
-                        "Request Business Audit"
+                        <>
+                          <Check className="w-4 h-4" /> REQUEST BUSINESS AUDIT
+                        </>
                       )}
-                    </Button>
+                    </button>
                   </div>
-                </div>
+                </form>
               )}
-
-              <p className="text-center font-mono text-[10px] uppercase tracking-[0.14em] text-neutral-500 pt-2">
-                Confidential submission · Zero spam or high-pressure sales.
-              </p>
-            </form>
+            </motion.div>
           </div>
         </div>
-      </div>
+      </section>
     </div>
   );
 }
