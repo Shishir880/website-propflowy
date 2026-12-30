@@ -27,54 +27,88 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title:
-    "PropFlowy | AI Automation Today & Future Autonomous PropTech",
+  metadataBase: new URL("https://propflowy.com"),
+  title: {
+    default: "PropFlowy | Real Estate AI Automation & Future PropTech Systems",
+    template: "%s | PropFlowy",
+  },
   description:
-    "PropFlowy by Shishir Rahman: audit-first AI automation systems for real estate today, converging AI, Machine Learning, Deep Learning, Computer Vision, and Drone intelligence into next-gen PropTech.",
+    "Audit-first AI automation for real estate agents, brokerages, and developers worldwide—60-second inquiry response, buyer screening, viewing sync, and CRM workflows.",
   keywords: [
-    "PropTech Infrastructure",
     "Real Estate AI Automation",
-    "Real Estate Computer Vision and Drones",
-    "Property Lead Qualification AI",
-    "PropFlowy",
     "Real Estate Business Audit",
+    "WhatsApp Real Estate AI Responder",
+    "Property Buyer Qualification AI",
+    "Real Estate CRM Workflow Automation",
+    "PropTech AI Systems",
+    "Computer Vision and Drone PropTech",
   ],
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     type: "website",
     locale: "en_US",
     url: "https://propflowy.com",
     siteName: "PropFlowy",
-    title:
-      "PropFlowy | Real Estate Business Transformation Through AI & Intelligent Systems",
+    title: "PropFlowy | Real Estate AI Automation & Business Transformation",
     description:
-      "Revenue Growth, Cost Optimization & Operational Excellence for real estate leaders worldwide.",
+      "Revenue growth, cost optimization, and operational excellence for real estate leaders worldwide.",
+    images: [
+      {
+        url: "/images/ai-ml-skyline.jpg",
+        width: 1200,
+        height: 675,
+        alt: "PropFlowy Global Real Estate AI Infrastructure",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "PropFlowy | Real Estate AI Automation Systems",
     description:
-      "Real Estate Business Transformation Through AI & Intelligent Systems — Worldwide.",
+      "Audit-first real estate AI systems: 60s lead response, qualification, viewing booking, and CRM sync.",
+    images: ["/images/ai-ml-skyline.jpg"],
   },
-  robots: "index, follow",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
 };
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
-  const schemaData = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "PropFlowy",
-    url: "https://propflowy.com",
-    email: "info@propflowy.com",
-    founder: {
-      "@type": "Person",
-      name: "Shishir Rahman",
+  const schemaData = [
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfessionalService",
+      name: "PropFlowy",
+      url: "https://propflowy.com",
+      email: "info@propflowy.com",
+      image: "https://propflowy.com/images/ai-ml-skyline.jpg",
+      founder: {
+        "@type": "Person",
+        name: "Shishir Rahman",
+      },
+      areaServed: "Worldwide",
+      priceRange: "$149 - Custom",
+      description:
+        "Audit-first real estate AI automation systems: 60-second WhatsApp & portal inquiry response, automated buyer qualification, viewing calendar booking, and CRM integration.",
     },
-    areaServed: "Worldwide",
-    description:
-      "Real Estate Business Transformation Through AI & Intelligent Systems: 24/7 WhatsApp and portal inquiry automation, buyer pre-screening, viewing scheduling, and CRM integration.",
-  };
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      name: "PropFlowy",
+      url: "https://propflowy.com",
+    },
+  ];
 
   return (
     <html lang="en" className="dark scroll-smooth">

@@ -3,9 +3,34 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Future PropTech | AI, ML, Deep Learning, Computer Vision & Drones | PropFlowy",
+  title: "Future PropTech | AI, ML, Deep Learning, Computer Vision & Drones",
   description:
-    "Explore PropFlowy's future PropTech video showcase across AI Automation, Machine Learning, Deep Learning, Computer Vision, and Autonomous Drone Systems.",
+    "Explore PropFlowy's future PropTech R&D roadmap—connecting operational AI automation today with Machine Learning yield modeling, Deep Learning valuation, Computer Vision audits, and Autonomous Drones.",
+  keywords: [
+    "Future PropTech",
+    "Real Estate Machine Learning",
+    "Real Estate Deep Learning",
+    "Property Computer Vision",
+    "Autonomous Drone Real Estate Inspection",
+    "PropFlowy Horizon",
+  ],
+  alternates: {
+    canonical: "/future",
+  },
+  openGraph: {
+    title: "Future PropTech | AI, ML, DL, Computer Vision & Drones | PropFlowy",
+    description:
+      "How operational AI automation evolves into autonomous Machine Learning, Deep Learning, Computer Vision, and Drone telemetry for global real estate.",
+    url: "https://propflowy.com/future",
+    images: [
+      {
+        url: "/images/drone-inspection.jpg",
+        width: 1200,
+        height: 675,
+        alt: "PropFlowy Future PropTech Architecture",
+      },
+    ],
+  },
 };
 
 const FUTURE_MEDIA_BANDS = [
@@ -14,7 +39,7 @@ const FUTURE_MEDIA_BANDS = [
     code: "01 · AI AUTOMATION",
     title: "AUTONOMOUS REAL ESTATE WORKFLOWS",
     summary:
-      "What we deploy today: 24/7 WhatsApp & portal inquiry response, instant buyer qualification, viewing calendar booking, CRM synchronization, and dormant lead reactivation.",
+      "Our live foundation today: 24/7 WhatsApp and portal response, structured buyer screening, calendar-synced tour booking, CRM memory, and dormant inquiry reactivation.",
     video: "/videos/ai-automation.mp4",
     image: null as string | null,
     alt: "Modern architecture AI automation video",
@@ -24,7 +49,7 @@ const FUTURE_MEDIA_BANDS = [
     code: "02 · MACHINE LEARNING & DEEP LEARNING",
     title: "PREDICTIVE VALUATION & BUYER SCORING",
     summary:
-      "Future PropTech layer: ML conversion models and deep neural networks analyzing buyer velocity, district absorption, contracts, and pricing elasticity in real time.",
+      "Machine learning conversion scoring and deep neural models engineered to forecast buyer intent, district absorption velocity, contract intelligence, and pricing elasticity.",
     video: "/videos/ml-dl-neural.mp4",
     image: null as string | null,
     alt: "Neural network sphere for Machine Learning and Deep Learning",
@@ -34,7 +59,7 @@ const FUTURE_MEDIA_BANDS = [
     code: "03 · COMPUTER VISION",
     title: "VISUAL ASSET & CONDITION AUDITS",
     summary:
-      "Pixel-level inspection of interior finishes, structural condition, and floor-plan geometry—converting property imagery directly into underwriting intelligence.",
+      "Computer vision pipelines analyzing interior finishes, facade condition, and spatial floor-plan geometry—converting property imagery into objective underwriting data.",
     video: null as string | null,
     image: "/images/vision-camera.jpg",
     alt: "Minimalist modern architectural property at dusk",
@@ -44,7 +69,7 @@ const FUTURE_MEDIA_BANDS = [
     code: "04 · AUTONOMOUS DRONES",
     title: "AUTOMATED INSPECTION MISSIONS",
     summary:
-      "Autonomous drone units capturing recurring exterior sweeps, roof diagnostics, and real-time construction progress across residential and commercial developments.",
+      "Autonomous aerial inspection units executing repeatable exterior sweeps, roof condition scans, and milestone tracking across active property developments.",
     video: "/videos/drone-flight.mp4",
     image: null as string | null,
     alt: "Autonomous drone flying outdoors",
@@ -54,7 +79,7 @@ const FUTURE_MEDIA_BANDS = [
     code: "05 · AERIAL 3D TELEMETRY",
     title: "CITY-SCALE SITE MAPPING",
     summary:
-      "Aerial photogrammetry and 3D topographic verification turning multi-acre developments into live, measurable spatial telemetry.",
+      "High-precision aerial photogrammetry and 3D site telemetry enabling developers and institutional portfolios to verify progress remotely across markets.",
     video: "/videos/drone-city-aerial.mp4",
     image: null as string | null,
     alt: "Aerial drone flyover of urban buildings",
@@ -82,7 +107,7 @@ export default function FuturePropTechPage() {
             </h1>
 
             <p className="text-sm sm:text-base text-zinc-300 max-w-xl leading-relaxed">
-              Starting with AI automation services today—expanding into Machine Learning, Deep Learning, Computer Vision, and Autonomous Drone Systems.
+              Starting with deterministic AI automation today—evolving into Machine Learning, Deep Learning, Computer Vision, and Autonomous Drone Systems for real estate.
             </p>
 
             <div className="pt-4 flex flex-wrap items-center gap-5">

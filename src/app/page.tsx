@@ -1,12 +1,22 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
+export const metadata: Metadata = {
+  title: "PropFlowy | Real Estate AI Automation & Operational Business Audits",
+  description:
+    "We audit real estate brokerages, agencies, and property developers first—then deploy 60-second AI lead responders, buyer screening, viewing booking, and CRM automation.",
+  alternates: {
+    canonical: "/",
+  },
+};
+
 const AI_VIDEO_SERVICES = [
   {
-    code: "SERVICE 01 · LEAD CAPTURE",
+    code: "SERVICE 01 · REVENUE CAPTURE",
     title: "60-SECOND WHATSAPP & PORTAL AI",
     description:
-      "We deploy 24/7 AI responders across WhatsApp, website chat, and property portals—replying to every buyer inquiry in under 60 seconds with verified listing pricing, floor plans, and availability.",
+      "Every buyer message arriving via WhatsApp, web chat, or property portals gets an immediate, brand-verified reply in under 60 seconds—sharing floor plans, pricing tiers, and availability 24/7 so warm inquiries never leak after hours.",
     video: "/videos/ai-automation.mp4",
     ctaLabel: "BOOK BUSINESS AUDIT",
     ctaHref: "/book",
@@ -15,16 +25,16 @@ const AI_VIDEO_SERVICES = [
     code: "SERVICE 02 · QUALIFICATION & CRM",
     title: "BUYER SCREENING, CALENDAR & CRM SYNC",
     description:
-      "Our system qualifies buyer budget, cash vs. mortgage readiness, and move-in timeline automatically, books confirmed tours onto advisor calendars, and syncs clean deal briefs into HubSpot, Salesforce, Follow Up Boss, or GoHighLevel.",
+      "Qualifies buyer budget, financing readiness, and target timeline in plain language, books confirmed property viewings directly onto advisor calendars, and logs structured deal notes into HubSpot, Salesforce, Follow Up Boss, or GoHighLevel.",
     video: "/videos/ml-dl-neural.mp4",
     ctaLabel: "REQUEST AUDIT",
     ctaHref: "/book",
   },
   {
-    code: "SERVICE 03 · SCALE & COST SAVINGS",
+    code: "SERVICE 03 · MARGIN & SCALE",
     title: "PIPELINE REVIVAL & DEVELOPER CONCIERGE",
     description:
-      "We reactivate 30-to-180-day dormant CRM leads automatically and automate multi-project off-plan inquiries across time zones—cutting manual admin payroll without extra hires.",
+      "Re-engages 30-to-180-day dormant database leads with property-specific check-ins and automates multi-project launch inquiries across global time zones—cutting repetitive admin payroll without adding coordinators.",
     video: "/videos/drone-city-aerial.mp4",
     ctaLabel: "START WITH AUDIT",
     ctaHref: "/book",
@@ -35,23 +45,59 @@ const AUDIT_FLOW = [
   {
     step: "01",
     title: "BUSINESS AUDIT",
-    text: "We review your inquiry response speed, CRM leaks, and manual workload to find exact cost savings and missed commissions.",
+    text: "We measure inquiry response latency, CRM leakage, and repetitive admin workload across your team to uncover recoverable deals and cost savings.",
   },
   {
     step: "02",
     title: "AI SYSTEM BUILD",
-    text: "We recommend and engineer only high-ROI automations inside your existing tools—starting with a $149 48-hour live pilot.",
+    text: "We recommend and engineer only high-ROI automations inside your existing CRM and messaging tools—starting with a $149 48-hour live pilot.",
   },
   {
     step: "03",
     title: "LIVE DEPLOYMENT",
-    text: "Full production launch with human fallback escalation, team handover, and 30-day optimization support.",
+    text: "Production rollout with transparent AI disclosure, human advisor escalation, full ownership of workflows, and 30-day optimization support.",
   },
 ];
 
 export default function HomePage() {
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "How does PropFlowy's Real Estate AI Business Audit work?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "We review your inbound inquiry channels, first-response delay, CRM workflow, and repetitive admin tasks in a 15-minute diagnostic, then map which AI automations cut cost and increase viewing bookings.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Which real estate CRMs does PropFlowy integrate with?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "PropFlowy connects cleanly into HubSpot, Salesforce, Follow Up Boss, GoHighLevel, Pipedrive, and WhatsApp Cloud API without forcing a platform migration.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "What is the starting scope and timeline?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Engagements begin with a $149 48-hour pipeline audit and first live AI responder pilot before scaling into full CRM and scheduling automation.",
+        },
+      },
+    ],
+  };
+
   return (
     <div className="w-full text-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
+
       {/* ═══ HERO: FULL-VIEWPORT 3D SCROLL VIDEO (BALANCED POSITION FOR ALL MONITORS) ═══ */}
       <section className="relative min-h-[92svh] md:min-h-screen w-full flex items-center overflow-hidden">
         <div
@@ -70,7 +116,7 @@ export default function HomePage() {
             </h1>
 
             <p className="text-sm sm:text-base text-zinc-300 max-w-xl leading-relaxed">
-              We audit your brokerage, agency, or development workflow first—then automate lead response, buyer qualification, viewing scheduling, and CRM operations.
+              We audit your brokerage, agency, or development operations first—then deploy AI workflows that capture warm leads in 60 seconds, qualify buyers, and cut admin overhead.
             </p>
 
             <div className="pt-4 flex flex-wrap items-center gap-5">
@@ -175,10 +221,10 @@ export default function HomePage() {
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
-              href="/future"
+              href="/blog"
               className="inline-flex items-center gap-2.5 px-6 py-3.5 text-xs font-bold uppercase tracking-[0.16em] text-zinc-300 hover:text-white transition-colors"
             >
-              <span>EXPLORE DRONE, ML &amp; DL TECH</span>
+              <span>READ FIELD INSIGHTS</span>
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
