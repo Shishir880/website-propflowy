@@ -34,13 +34,30 @@ export default function Navbar() {
       }`}
     >
       <div className="max-w-[1400px] mx-auto px-6 md:px-14 lg:px-16 h-20 flex items-center justify-between gap-6">
-        {/* Left: SpaceX-style Clean Wordmark */}
+        {/* Left: Concept 02 PF Apex Monogram + Wordmark */}
         <Link
           href="/"
-          className="flex items-center gap-3 group shrink-0"
+          className="flex items-center gap-2.5 group shrink-0"
           onClick={() => setIsOpen(false)}
         >
-          <span className="font-heading font-bold text-xl sm:text-2xl tracking-[0.26em] uppercase text-white">
+          <svg
+            viewBox="0 0 120 120"
+            fill="none"
+            aria-hidden="true"
+            className="h-7 w-7 shrink-0"
+          >
+            <path
+              fill="#FFFFFF"
+              fillRule="evenodd"
+              clipRule="evenodd"
+              d="M22 20 H54 L63 29 L59 54 L47 64 H31 L24 100 H10 L24 20 Z M36 31 L32 53 H44 L48 49 L50 35 L47 31 H36 Z"
+            />
+            <path
+              fill="#FFFFFF"
+              d="M72 20 H112 L104 32 H82 L79 47 H99 L92 59 H77 L70 100 H56 L70 20 H72 Z"
+            />
+          </svg>
+          <span className="font-heading font-bold text-xl sm:text-2xl tracking-[0.24em] uppercase text-white">
             PROPFLOWY
           </span>
         </Link>

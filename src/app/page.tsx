@@ -60,6 +60,53 @@ const AUDIT_FLOW = [
 ];
 
 export default function HomePage() {
+  const serviceSchema = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    serviceType: "Real Estate AI Automation & Operational Business Audit",
+    provider: {
+      "@type": "ProfessionalService",
+      name: "PropFlowy",
+      url: "https://propflowy.com",
+    },
+    areaServed: "Worldwide",
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "PropFlowy Real Estate AI Services",
+      itemListElement: [
+        {
+          "@type": "Offer",
+          priceCurrency: "USD",
+          price: "149",
+          itemOffered: {
+            "@type": "Service",
+            name: "48-Hour Lead Audit + First Live AI Flow",
+            description:
+              "Operational workflow audit and 60-second WhatsApp & portal AI responder pilot.",
+          },
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "Buyer Screening, Calendar & CRM Sync",
+            description:
+              "Automated buyer qualification, viewing calendar booking, and HubSpot/Salesforce/Follow Up Boss/GoHighLevel synchronization.",
+          },
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "Pipeline Revival & Developer Concierge",
+            description:
+              "30-to-180-day dormant lead reactivation and multi-project developer inquiry concierge.",
+          },
+        },
+      ],
+    },
+  };
+
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -95,14 +142,18 @@ export default function HomePage() {
     <div className="w-full text-white">
       <script
         type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+      />
+      <script
+        type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
 
-      {/* ═══ HERO: FULL-VIEWPORT 3D SCROLL VIDEO (BALANCED POSITION FOR ALL MONITORS) ═══ */}
+      {/* ═══ HERO: FULL-VIEWPORT 3D SCROLL VIDEO (CLEAR BRIGHTNESS, NO DARK CRUSH) ═══ */}
       <section className="relative min-h-[92svh] md:min-h-screen w-full flex items-center overflow-hidden">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black via-black/40 to-black/25"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/55 via-black/15 to-transparent"
         />
 
         <div className="relative z-10 w-full max-w-[1400px] mx-auto px-6 md:px-14 lg:px-16 pt-28 pb-20 md:pb-32">
@@ -148,17 +199,18 @@ export default function HomePage() {
               loop
               muted
               playsInline
-              className="absolute inset-0 h-full w-full object-cover grayscale contrast-125 brightness-75"
+              aria-label={svc.title}
+              className="absolute inset-0 h-full w-full object-cover grayscale contrast-105 brightness-100"
             >
               <source src={svc.video} type="video/mp4" />
             </video>
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black via-black/45 to-black/25"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/20"
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/80 via-black/25 to-transparent"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/70 via-black/20 to-transparent"
             />
 
             <div className="relative z-10 w-full max-w-[1400px] mx-auto px-6 md:px-14 lg:px-16 py-24 md:pb-32">

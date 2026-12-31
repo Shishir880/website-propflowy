@@ -106,13 +106,13 @@ export default function BookPage() {
           loop
           muted
           playsInline
-          className="absolute inset-0 w-full h-full object-cover grayscale contrast-125 opacity-50"
+          className="absolute inset-0 w-full h-full object-cover grayscale contrast-105 brightness-110 opacity-75"
         >
           <source src="/bg-3d.mp4" type="video/mp4" />
         </video>
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-b from-black/75 via-black/45 to-black"
+          className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/25 to-black"
         />
 
         <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-10 w-full">

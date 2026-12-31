@@ -137,8 +137,8 @@ export default function RootLayout({
         <footer className="relative z-10 bg-black/90 backdrop-blur-md border-t border-white/15">
           <div className="max-w-[1400px] mx-auto px-6 md:px-14 lg:px-16 py-10 flex flex-col md:flex-row items-center justify-between gap-6 text-[11px] font-semibold uppercase tracking-[0.14em] text-neutral-400">
             <div>
-              PROPFLOWY &copy; {new Date().getFullYear()} &bull; AI &middot; ML
-              &middot; DL &middot; CV &middot; DRONE PROPTECH
+              PROPFLOWY &copy; {Math.max(2027, new Date().getFullYear())} &bull;
+              AI &middot; ML &middot; DL &middot; CV &middot; DRONE PROPTECH
             </div>
 
             <div className="flex flex-wrap items-center justify-center gap-6 md:gap-8 text-white/80">

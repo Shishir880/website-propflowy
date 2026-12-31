@@ -96,29 +96,45 @@ export default async function BlogPostPage({
     .map((p) => p.trim())
     .filter(Boolean);
 
-  const articleSchema = {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    headline: post.title,
-    description: post.excerpt,
-    image: `https://propflowy.com${post.cover_image || "/images/ai-ml-skyline.jpg"}`,
-    datePublished: post.published_at,
-    dateModified: post.published_at,
-    author: {
-      "@type": "Organization",
-      name: "PropFlowy",
-      url: "https://propflowy.com",
+  const articleSchema = [
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: "https://propflowy.com" },
+        { "@type": "ListItem", position: 2, name: "Insights", item: "https://propflowy.com/blog" },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: post.title,
+          item: `https://propflowy.com/blog/${post.slug}`,
+        },
+      ],
     },
-    publisher: {
-      "@type": "Organization",
-      name: "PropFlowy",
-      url: "https://propflowy.com",
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      headline: post.title,
+      description: post.excerpt,
+      image: `https://propflowy.com${post.cover_image || "/images/ai-ml-skyline.jpg"}`,
+      datePublished: post.published_at,
+      dateModified: post.published_at,
+      author: {
+        "@type": "Organization",
+        name: "PropFlowy",
+        url: "https://propflowy.com",
+      },
+      publisher: {
+        "@type": "Organization",
+        name: "PropFlowy",
+        url: "https://propflowy.com",
+      },
+      mainEntityOfPage: {
+        "@type": "WebPage",
+        "@id": `https://propflowy.com/blog/${post.slug}`,
+      },
     },
-    mainEntityOfPage: {
-      "@type": "WebPage",
-      "@id": `https://propflowy.com/blog/${post.slug}`,
-    },
-  };
+  ];
 
   return (
     <article className="min-h-screen bg-black text-white">

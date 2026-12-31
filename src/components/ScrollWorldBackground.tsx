@@ -130,12 +130,12 @@ export default function ScrollWorldBackground() {
           muted
           playsInline
           preload="auto"
-          className="h-full w-full object-cover grayscale contrast-125 brightness-75"
+          className="h-full w-full object-cover grayscale contrast-105 brightness-110"
         />
       </div>
 
-      {/* SpaceX dark monochrome atmospheric gradient */}
-      <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/35 to-black/75" />
+      {/* Subtle left-side text-readability scrim so architecture & LiDAR stay clearly visible */}
+      <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/20 to-transparent" />
     </div>
   );
 }

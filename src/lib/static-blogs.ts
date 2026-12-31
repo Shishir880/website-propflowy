@@ -18,7 +18,7 @@ export const STATIC_POSTS: Post[] = [
     slug: "why-real-estate-teams-lose-portal-leads",
     title:
       "Why Real Estate Teams Lose Warm Portal Leads Before Calling Back (And the 60-Second Fix)",
-    published_at: "2026-12-18T10:00:00Z",
+    published_at: "2027-01-05T10:00:00Z",
     read_time: "6 min read",
     excerpt:
       "Property buyers inquire while actively comparing three listings at once. Learn how deterministic 60-second AI response workflows stop after-hours lead leakage without adding headcount.",
@@ -50,7 +50,7 @@ Before deploying any automation, we audit seven days of inbound lead logs across
     slug: "cut-real-estate-admin-overhead-without-hiring",
     title:
       "Cutting Real Estate Admin Overhead Without Hiring Extra Coordinators",
-    published_at: "2026-12-14T10:00:00Z",
+    published_at: "2027-01-04T10:00:00Z",
     read_time: "6 min read",
     excerpt:
       "Brokerages often hire extra coordinators during campaign spikes, only to watch margins shrink when repetitive chat intake and CRM entry overwhelm staff. Here is the audit-first alternative.",
@@ -80,7 +80,7 @@ Teams that replace manual spreadsheet entry and repetitive intake with structure
     slug: "pre-qualify-whatsapp-property-buyers-automatically",
     title:
       "How to Pre-Qualify Property Buyers on WhatsApp Before Booking a Call",
-    published_at: "2026-12-10T10:00:00Z",
+    published_at: "2027-01-03T10:00:00Z",
     read_time: "5 min read",
     excerpt:
       "Lead volume means little if advisor calendars fill up with unqualified browser traffic. Discover the 3-step conversational qualification framework that filters ready buyers cleanly.",
@@ -105,7 +105,7 @@ Every confirmed buyer answer maps automatically to structured CRM fields inside 
     slug: "reactivate-dead-real-estate-crm-leads",
     title:
       "Turning Dormant CRM Leads Into Scheduled Viewings Without Cold Calling",
-    published_at: "2026-12-05T10:00:00Z",
+    published_at: "2027-01-02T10:00:00Z",
     read_time: "5 min read",
     excerpt:
       "Thousands of past inquiries sit untouched in brokerage CRMs after day three. Learn how polite, property-specific AI follow-ups convert existing database assets into closed transactions.",
@@ -130,7 +130,7 @@ The moment a dormant buyer responds with updated timing or asks for floor plans,
     slug: "computer-vision-drone-telemetry-future-proptech",
     title:
       "From Workflow AI to Computer Vision & Autonomous Drones: Building Future PropTech",
-    published_at: "2026-12-26T10:00:00Z",
+    published_at: "2027-01-06T10:00:00Z",
     read_time: "6 min read",
     excerpt:
       "How practical real estate AI automation today bridges directly into Machine Learning pricing models, Computer Vision asset audits, and Autonomous Drone construction telemetry.",

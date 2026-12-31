@@ -1,5 +1,16 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Privacy Policy",
+  description:
+    "How PropFlowy handles client inquiry data, real estate CRM API security, and data deletion requests globally.",
+  alternates: {
+    canonical: "/privacy",
+  },
+};
+
 export default function PrivacyPolicyPage() {
-  const year = new Date().getFullYear();
+  const year = Math.max(2027, new Date().getFullYear());
 
   return (
     <div className="min-h-screen bg-black text-white">
@@ -12,7 +23,7 @@ export default function PrivacyPolicyPage() {
             PRIVACY POLICY
           </h1>
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-zinc-500 mt-4">
-            EFFECTIVE DATE: 2026 · GLOBAL OPERATIONS
+            EFFECTIVE DATE: 2027 · GLOBAL OPERATIONS
           </p>
         </div>
       </section>
@@ -24,7 +35,7 @@ export default function PrivacyPolicyPage() {
               01 · INFORMATION WE COLLECT
             </h2>
             <p>
-              When you submit a Real Estate Business Audit request, interact with our diagnostic tools, or message our AI assistant, we collect the contact and operational details you voluntarily provide—including your name, email, phone/WhatsApp number, business role, and monthly inquiry volume.
+              When you submit a Real Estate Business Audit request, submit website inquiries, or message our AI assistant, we collect the contact and operational details you voluntarily provide—including your name, email, phone/WhatsApp number, business role, and monthly inquiry volume.
             </p>
           </div>
 

@@ -29,8 +29,36 @@ async function getBlogs(): Promise<Post[]> {
 export default async function BlogPage() {
   const posts = await getBlogs();
 
+  const blogIndexSchema = [
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: "https://propflowy.com" },
+        { "@type": "ListItem", position: 2, name: "Insights", item: "https://propflowy.com/blog" },
+      ],
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "Blog",
+      name: "PropFlowy Real Estate AI & PropTech Insights",
+      url: "https://propflowy.com/blog",
+      blogPost: posts.map((post) => ({
+        "@type": "BlogPosting",
+        headline: post.title,
+        url: `https://propflowy.com/blog/${post.slug}`,
+        datePublished: post.published_at,
+        description: post.excerpt,
+      })),
+    },
+  ];
+
   return (
     <div className="min-h-screen bg-black text-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(blogIndexSchema) }}
+      />
       {/* Compact Balanced Editorial Header */}
       <section className="relative min-h-[62svh] flex items-center overflow-hidden">
         {/* eslint-disable-next-line @next/next/no-img-element */}

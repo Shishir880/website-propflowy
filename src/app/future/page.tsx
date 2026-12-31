@@ -56,13 +56,13 @@ const FUTURE_MEDIA_BANDS = [
   },
   {
     id: "cv",
-    code: "03 · COMPUTER VISION",
+    code: "03 · COMPUTER VISION & LiDAR",
     title: "VISUAL ASSET & CONDITION AUDITS",
     summary:
-      "Computer vision pipelines analyzing interior finishes, facade condition, and spatial floor-plan geometry—converting property imagery into objective underwriting data.",
-    video: null as string | null,
-    image: "/images/vision-camera.jpg",
-    alt: "Minimalist modern architectural property at dusk",
+      "Computer vision and LiDAR wireframe pipelines scanning building geometry, facade condition, and interior finishes—converting spatial captures into objective underwriting data.",
+    video: "/bg-3d.mp4",
+    image: null as string | null,
+    alt: "Monochrome skyscraper scanned by glowing computer vision LiDAR wireframe mesh",
   },
   {
     id: "drones-flight",
@@ -87,13 +87,54 @@ const FUTURE_MEDIA_BANDS = [
 ];
 
 export default function FuturePropTechPage() {
+  const futureSchema = [
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: "https://propflowy.com" },
+        { "@type": "ListItem", position: 2, name: "Future PropTech", item: "https://propflowy.com/future" },
+      ],
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      name: "PropFlowy Future PropTech Stack",
+      itemListElement: FUTURE_MEDIA_BANDS.map((band, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: band.title,
+        description: band.summary,
+        url: `https://propflowy.com/future#${band.id}`,
+      })),
+    },
+  ];
+
   return (
     <div className="w-full bg-black text-white">
-      {/* ═══ HERO: CLEAN SPACEX VIDEO SHOWCASE (ZERO LINES) ═══ */}
-      <section className="relative min-h-[92svh] md:min-h-screen w-full flex items-center overflow-hidden">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(futureSchema) }}
+      />
+      {/* ═══ HERO: DEDICATED AUTO-PLAYING 3D WIREFRAME VIDEO RIGHT AT TOP ═══ */}
+      <section className="relative min-h-[92svh] md:min-h-screen w-full flex items-center overflow-hidden bg-black">
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          aria-label="Continuous 3D architectural wireframe flythrough"
+          className="absolute inset-0 h-full w-full object-cover scale-105 grayscale contrast-105 brightness-110"
+        >
+          <source src="/videos/estate-flythrough.mp4" type="video/mp4" />
+        </video>
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black via-black/40 to-black/25"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/60 via-black/20 to-transparent"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-black/20"
         />
 
         <div className="relative z-10 w-full max-w-[1400px] mx-auto px-6 md:px-14 lg:px-16 pt-28 pb-20 md:pb-32">
@@ -140,7 +181,8 @@ export default function FuturePropTechPage() {
               loop
               muted
               playsInline
-              className="absolute inset-0 h-full w-full object-cover grayscale contrast-125 brightness-75"
+              aria-label={band.alt}
+              className="absolute inset-0 h-full w-full object-cover scale-105 grayscale contrast-105 brightness-100"
             >
               <source src={band.video} type="video/mp4" />
             </video>
@@ -149,17 +191,17 @@ export default function FuturePropTechPage() {
             <img
               src={band.image || "/images/vision-camera.jpg"}
               alt={band.alt}
-              className="absolute inset-0 h-full w-full object-cover object-center grayscale contrast-125 brightness-75"
+              className="absolute inset-0 h-full w-full object-cover object-center grayscale contrast-105 brightness-100"
             />
           )}
 
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black via-black/45 to-black/25"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/20"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/80 via-black/25 to-transparent"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/70 via-black/20 to-transparent"
           />
 
           <div className="relative z-10 w-full max-w-[1400px] mx-auto px-6 md:px-14 lg:px-16 py-24 md:pb-32">

@@ -1,0 +1,6 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <!-- P Architectural Wing (clean parallel slant, sharp geometric cuts) -->
+  <path fill="#FFFFFF" fill-rule="evenodd" clip-rule="evenodd" d="M22 20 H54 L63 29 L59 54 L47 64 H31 L24 100 H10 L24 20 Z M36 31 L32 53 H44 L48 49 L50 35 L47 31 H36 Z" />
+  <!-- F Apex Blade (parallel gap, forward cantilever wing) -->
+  <path fill="#FFFFFF" d="M72 20 H112 L104 32 H82 L79 47 H99 L92 59 H77 L70 100 H56 L70 20 H72 Z" />
+</svg>
